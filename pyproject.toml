@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regsvcvalconfpack"
+version = "0.1.0"
+description = "Region-service-aware validator for AWS Config Conformance Packs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Baden Hughes"}]
+license = {text = "MIT"}
+dependencies = [
+  "PyYAML>=6.0",
+  "requests>=2.31",
+]
+
+[project.scripts]
+regsvcvalconfpack = "regsvcvalconfpack.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

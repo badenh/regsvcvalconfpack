@@ -1,0 +1,45 @@
+A region-service-aware validator for AWS Config Conformance Packs
+
+AWS has a large collection of technical security and compliance controls which can be
+assembled into Conformance Packs for AWS Config, as the means to implement the set
+of controls which match eg a security and compliance standard/framework.
+
+Typically a customer would deploy their workloads, with Config/Conformance Pack support
+in an AWS region that makes sense to them based on eg sovereignty, proximity etc.
+
+However, not all technical security and compliance controls can be implemented in every 
+region. Services such as awsctrlcatlens.com (host at https://github.com/badenh/awsctrlcatlens-site; 
+builder at https://github.com/badenh/awsctrlcat) do provide insight as to whether or not an available
+control is actually able to be implemented in a given region.
+
+The task is to create a region-service-aware validator for AWS Config Conformance Packs.
+
+Given a Config Conformance Pack, determine whether the set of controls included in it are 
+able to actually be deployed in a logically aligned region. For example, can a Malaysia 
+TRMG Conformance Pack actually be deployed in the Malaysian region, or which controls can
+or cannot be deployed given region constraints.
+
+The output is twofold:
+
+1) a report that summarises the deployment viability of controls in a Conformance Pack in a given region
+2) a modified version of the Conformance Pack that reflects that reality
+
+One way to think about some of that is a diff between input and output but a pure diff isn't enough, it needs to have
+analysis as to why the change was made not just syntax.
+
+Its likely a CLI tool that works something like:
+
+``regsvcvalconfpack --input [url or file of confpack] --target [aws region code] --analysis [file] --output [file of modified confpack]``
+
+Needs to handle things like sha'ing the input; date/time stamping the dependencies eg from awsctrlcatlens analysis run; recording the parameters.
+
+Python is fine unless there's a more logical choice
+
+Needs a combined builder-operator readme.
+
+At this stage, a single repo to create/manage/run the tool, no public site etc.
+
+https://github.com/badenh/regsvcvalconfpack
+
+You will need a number of conf pack samples and regions to test with.
+
