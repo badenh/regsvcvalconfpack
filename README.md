@@ -132,6 +132,19 @@ Both the analysis report and the modified pack include:
 - `mutation_mode`
 - Full `cli_args`
 
+## Examples
+
+Checked-in runs across 14 pack/region pairings live under [`examples/`](./examples/):
+
+- [`examples/SUMMARY.md`](./examples/SUMMARY.md) — scoreboard of all 14 pairs
+- [`examples/FINDINGS.md`](./examples/FINDINGS.md) — write-up of what the data shows
+- [`examples/REFERENCES.md`](./examples/REFERENCES.md) — source URLs for each pack
+- [`examples/aws/<pack>__<region>/`](./examples/aws/) — AWS-published packs (analysis + modified pack)
+- [`examples/custom/<pack>__<region>/`](./examples/custom/) — custom packs from [`badenh/makeconfpack`](https://github.com/badenh/makeconfpack) (analysis only; pack bodies live in the source repo)
+
+Headline: tier-1 regions clean at 98%; newer regions (`ap-southeast-5/6/7`,
+`ap-south-2`, `ca-west-1`) drop to 32–67% regardless of pack jurisdiction.
+
 ## Samples
 
 See `samples/README.md`. Primary pairings:
