@@ -114,4 +114,4 @@ The third is the more interesting policy question that sits behind all of this: 
 
 All the raw outputs are in the repo at https://github.com/badenh/regsvcvalconfpack/tree/main/examples. The CLI is `pip install -e .` away if you want to run your own AWS Config Conformance Packs through it.
 
-CTA
+Look me up if you want to chat about these kinds of things https://www.linkedin.com/in/badenhughes or get in touch via https://connect.badenhughes.com
