@@ -10,3 +10,4 @@ out/
 cache/
 samples/custom/
 .pytest_cache/
+awsconfpackrulelens-builder/
