@@ -4,18 +4,41 @@
 
 All from [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs) (Apache-2.0). Not modified.
 
-| Pack slug | Upstream file |
-|---|---|
-| `mas-trmg` | `Operational-Best-Practices-for-MAS-TRMG.yaml` |
-| `bnm-rmit` | `Operational-Best-Practices-for-BNM-RMiT.yaml` |
-| `rbi` | `Operational-Best-Practices-for-RBI-MasterDirection.yaml` |
-| `apra` | `Operational-Best-Practices-for-APRA-CPG-234.yaml` |
-| `nzism` | `Operational-Best-Practices-for-NZISM-Foundation.yaml` |
-| `ccn-ens` | `Operational-Best-Practices-for-CCN-ENS-Medium.yaml` |
-| `germany-c5` | `Operational-Best-Practices-for-Germany-C5.yaml` |
-| `cccs` | `Operational-Best-Practices-for-CCCS-Medium.yaml` |
+### National / jurisdictional packs covered
 
-Working copies in [`samples/`](../samples/).
+| Jurisdiction | Pack slug | Upstream file |
+|---|---|---|
+| Singapore | `mas-trmg` | `Operational-Best-Practices-for-MAS-TRMG.yaml` |
+| Singapore | `mas-notice-655` | `Operational-Best-Practices-for-MAS-Notice-655.yaml` |
+| Singapore | `abs-ccigv2-material` | `Operational-Best-Practices-for-ABS-CCIGv2-Material.yaml` |
+| Malaysia | `bnm-rmit` | `Operational-Best-Practices-for-BNM-RMiT.yaml` |
+| India | `rbi` | `Operational-Best-Practices-for-RBI-MasterDirection.yaml` |
+| India | `rbi-basic` | `Operational-Best-Practices-for-RBI-Basic-Cyber-Security-Framework.yaml` |
+| Australia | `apra` | `Operational-Best-Practices-for-APRA-CPG-234.yaml` |
+| Australia | `acsc-essential8` | `Operational-Best-Practices-for-ACSC-Essential8.yaml` |
+| Australia | `acsc-ism-part1` | `Operational-Best-Practices-for-ACSC-ISM-Part1.yaml` |
+| Australia | `acsc-ism-part2` | `Operational-Best-Practices-for-ACSC-ISM-Part2.yaml` |
+| New Zealand | `nzism` | `Operational-Best-Practices-for-NZISM-Foundation.yaml` |
+| New Zealand | `nzism-ext` | `Operational-Best-Practices-for-NZISM-Extension.yaml` |
+| UK | `ncsc-caf` | `Operational-Best-Practices-for-NCSC-CAF.yaml` |
+| UK | `ncsc-cloudsec` | `Operational-Best-Practices-for-NCSC-CloudSec-Principles.yaml` |
+| Spain | `ccn-ens` | `Operational-Best-Practices-for-CCN-ENS-Medium.yaml` |
+| Spain | `ccn-ens-high` | `Operational-Best-Practices-for-CCN-ENS-High.yaml` |
+| Spain | `ccn-ens-low` | `Operational-Best-Practices-for-CCN-ENS-Low.yaml` |
+| Germany | `germany-c5` | `Operational-Best-Practices-for-Germany-C5.yaml` |
+| Canada | `cccs` | `Operational-Best-Practices-for-CCCS-Medium.yaml` |
+
+Working copies under [`samples/`](../samples/).
+
+### Jurisdictional packs not yet covered
+
+The following AWS-published national packs are deferred — their jurisdiction
+either has no AWS region at all, or the national home region is a US-only
+case that's out of scope for the "national region alignment" study:
+
+- NBC-TRMG (Cambodia) — no AWS region in Cambodia
+- FFIEC, HIPAA-Security, FedRAMP, CISA-Cyber-Essentials, NERC-CIP — US/global
+- CMMC-2.0-Level-1/2, NIST-* — US federal, globally applicable
 
 ## Custom Conformance Packs
 
@@ -37,7 +60,7 @@ only.
 
 | Dataset | Source | Role |
 |---|---|---|
-| Snapshot `2026-12-09` | [`badenh/awsctrlcat`](https://github.com/badenh/awsctrlcat/tree/main/data/snapshots/2026-12-09) | Region ↔ control availability (`region_index.json`), controls w/ aliases (`controls.json`), service ↔ controls (`service_index.json`) |
-| `dist/rules.json` | [`badenh/awsconfpackrulelens-builder`](https://github.com/badenh/awsconfpackrulelens-builder) | Fallback: rule `SourceIdentifier` → CFN scope → service namespace |
+| Snapshot `2026-12-29` | [`badenh/awsctrlcat`](https://github.com/badenh/awsctrlcat) (private) | Region ↔ control availability (`region_index.json`), controls w/ aliases (`controls.json`), service ↔ controls (`service_index.json`) |
+| `dist/rules.json` | [`badenh/awsconfpackrulelens-builder`](https://github.com/badenh/awsconfpackrulelens-builder) (private) | Fallback: rule `SourceIdentifier` → CFN scope → service namespace |
 
-Browseable UI: [awsctrlcatlens.com](https://awsctrlcatlens.com).
+Public browseable UI: [awsctrlcatlens.com](https://awsctrlcatlens.com).

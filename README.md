@@ -134,7 +134,7 @@ Both the analysis report and the modified pack include:
 
 ## Examples
 
-Checked-in runs across 14 pack/region pairings live under [`examples/`](./examples/):
+Checked-in runs across 28 pack/region pairings live under [`examples/`](./examples/) — complete national × national-region coverage:
 
 - [`examples/SUMMARY.md`](./examples/SUMMARY.md) — scoreboard of all 14 pairs
 - [`examples/FINDINGS.md`](./examples/FINDINGS.md) — write-up of what the data shows
@@ -142,8 +142,10 @@ Checked-in runs across 14 pack/region pairings live under [`examples/`](./exampl
 - [`examples/aws/<pack>__<region>/`](./examples/aws/) — AWS-published packs (analysis + modified pack)
 - [`examples/custom/<pack>__<region>/`](./examples/custom/) — custom packs from [`badenh/makeconfpack`](https://github.com/badenh/makeconfpack) (analysis only; pack bodies live in the source repo)
 
-Headline: tier-1 regions clean at 98%; newer regions (`ap-southeast-5/6/7`,
-`ap-south-2`, `ca-west-1`) drop to 32–67% regardless of pack jurisdiction.
+Headline: primary national regions score 96–100% clean; secondary/newer regions
+(`ap-southeast-5/6/7`, `ap-south-2`, `ap-southeast-4`, `ca-west-1`, `eu-south-2`)
+drop to 32–76% regardless of pack jurisdiction. The gap is a region-service
+property, not a pack-choice property.
 
 ## Samples
 

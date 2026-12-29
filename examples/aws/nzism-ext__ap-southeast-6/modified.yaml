@@ -1,0 +1,306 @@
+# regsvcvalconfpack: modified Conformance Pack
+# tool: regsvcvalconfpack
+# tool_version: 0.1.0
+# run_at_utc: 2026-12-29T05:29:33+00:00
+# input: /Users/badenh/claudetemp/regsvcvalconfpack/samples/Operational-Best-Practices-for-NZISM-Extension.yaml
+# input_sha256: f9b86b966cd384f5d9523eaf4ecc7dc1eca97f0c123a2db07707646f6d424cdf
+# target_region: ap-southeast-6
+# ctrlcat_snapshot_date: 2026-12-29
+# ctrlcat_sealed_at: 2026-12-29T03:29:32+00:00
+# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-29
+# mutation_mode: condition
+# cli_args: {'input': 'samples/Operational-Best-Practices-for-NZISM-Extension.yaml', 'target': 'ap-southeast-6', 'analysis': 'out/nzism-ext__ap-southeast-6.md', 'analysis_format': 'both', 'output': 'out/nzism-ext__ap-southeast-6.modified.yaml', 'mutation_mode': 'condition', 'ctrlcat_snapshot': '/tmp/awsctrlcat/data', 'builder_rules': '/tmp/awsconfpackrulelens-builder', 'no_fallback': False}
+#
+# Blocked rules (8):
+#   - AlbWafEnabled: Control arn:aws:controlcatalog:::control/cbjkljv39xm9pnuitpntsm4xd not available in ap-southeast-6 per ctrlcat snapshot 2026-12-29.
+#   - ApiGwAssociatedWithWaf: Control arn:aws:controlcatalog:::control/6v5h4r1o0qmazty6uy4v641rg not available in ap-southeast-6 per ctrlcat snapshot 2026-12-29.
+#   - ApiGwCacheEnabledAndEncrypted: Control arn:aws:controlcatalog:::control/8yfgv1as4flg600mdijhjyq69 not available in ap-southeast-6 per ctrlcat snapshot 2026-12-29.
+#   - DynamodbInBackupPlan: Control arn:aws:controlcatalog:::control/dm91qhaj7bjtyrovbq0szj49u not available in ap-southeast-6 per ctrlcat snapshot 2026-12-29.
+#   - EbsInBackupPlan: Control arn:aws:controlcatalog:::control/129gcq7rggc9ej3wpxym6renr not available in ap-southeast-6 per ctrlcat snapshot 2026-12-29.
+#   - EfsInBackupPlan: Control arn:aws:controlcatalog:::control/d7tno6cknpf28fwxv732m7kou not available in ap-southeast-6 per ctrlcat snapshot 2026-12-29.
+#   - RdsInBackupPlan: Control arn:aws:controlcatalog:::control/65zs7yhokrozr3ejpr072fj2r not available in ap-southeast-6 per ctrlcat snapshot 2026-12-29.
+#   - S3DefaultEncryptionKms: Control arn:aws:controlcatalog:::control/733aqnvt31s52f1avti1exmx2 not available in ap-southeast-6 per ctrlcat snapshot 2026-12-29.
+Parameters:
+  CheckForAlbWafEnabled:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForApiGwAssociatedWithWaf:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForApiGwCacheEnabledAndEncrypted:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForDynamodbInBackupPlan:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForEbsInBackupPlan:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForEfsInBackupPlan:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForRdsClusterMultiAzEnabled:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForRdsInBackupPlan:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForRdsMultiAzSupport:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForS3BucketVersioningEnabled:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForS3DefaultEncryptionKms:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+  CheckForSnsEncryptedKms:
+    Default: 'false'
+    Type: String
+    AllowedValues:
+    - 'true'
+    - 'false'
+Conditions:
+  checkAlbWafEnabled:
+    Fn::Equals:
+    - Ref: CheckForAlbWafEnabled
+    - 'true'
+  checkApiGwAssociatedWithWaf:
+    Fn::Equals:
+    - Ref: CheckForApiGwAssociatedWithWaf
+    - 'true'
+  checkApiGwCacheEnabledAndEncrypted:
+    Fn::Equals:
+    - Ref: CheckForApiGwCacheEnabledAndEncrypted
+    - 'true'
+  checkDynamodbInBackupPlan:
+    Fn::Equals:
+    - Ref: CheckForDynamodbInBackupPlan
+    - 'true'
+  checkEbsInBackupPlan:
+    Fn::Equals:
+    - Ref: CheckForEbsInBackupPlan
+    - 'true'
+  checkEfsInBackupPlan:
+    Fn::Equals:
+    - Ref: CheckForEfsInBackupPlan
+    - 'true'
+  checkRdsClusterMultiAzEnabled:
+    Fn::Equals:
+    - Ref: CheckForRdsClusterMultiAzEnabled
+    - 'true'
+  checkRdsInBackupPlan:
+    Fn::Equals:
+    - Ref: CheckForRdsInBackupPlan
+    - 'true'
+  checkRdsMultiAzSupport:
+    Fn::Equals:
+    - Ref: CheckForRdsMultiAzSupport
+    - 'true'
+  checkS3BucketVersioningEnabled:
+    Fn::Equals:
+    - Ref: CheckForS3BucketVersioningEnabled
+    - 'true'
+  checkS3DefaultEncryptionKms:
+    Fn::Equals:
+    - Ref: CheckForS3DefaultEncryptionKms
+    - 'true'
+  checkSnsEncryptedKms:
+    Fn::Equals:
+    - Ref: CheckForSnsEncryptedKms
+    - 'true'
+  RegSvcValConfPackAlwaysFalse:
+    Fn::Equals:
+    - disabled
+    - enabled
+Resources:
+  AlbWafEnabled:
+    Condition: RegSvcValConfPackAlwaysFalse
+    Controls:
+    - '3562'
+    - '4333'
+    - '7466'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: alb-waf-enabled
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::ElasticLoadBalancingV2::LoadBalancer
+      Source:
+        Owner: AWS
+        SourceIdentifier: ALB_WAF_ENABLED
+      Description: MUST 19.1.12.C.01[CID:3562], SHOULD 20.3.7.C.02[CID:4333], MUST 23.4.10.C.01[CID:7466]| Gateway security/Gateways/Configuration of gateways & Data management/Content F...
+  ApiGwAssociatedWithWaf:
+    Condition: RegSvcValConfPackAlwaysFalse
+    Controls:
+    - '3562'
+    - '4333'
+    - '7466'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: api-gw-associated-with-waf
+      Source:
+        Owner: AWS
+        SourceIdentifier: API_GW_ASSOCIATED_WITH_WAF
+      Description: MUST 19.1.12.C.01[CID:3562], SHOULD 20.3.7.C.02[CID:4333], MUST 23.4.10.C.01[CID:7466]| Gateway security/Gateways/Configuration of gateways & Data management/Content F...
+  ApiGwCacheEnabledAndEncrypted:
+    Condition: RegSvcValConfPackAlwaysFalse
+    Controls:
+    - '2082'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: api-gw-cache-enabled-and-encrypted
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::ApiGateway::Stage
+      Source:
+        Owner: AWS
+        SourceIdentifier: API_GW_CACHE_ENABLED_AND_ENCRYPTED
+      Description: SHOULD 17.1.53.C.04[CID:2082]| Cryptography/Cryptographic Fundamentals/Reducing storage and physical transfer requirements
+  DynamodbInBackupPlan:
+    Condition: RegSvcValConfPackAlwaysFalse
+    Controls:
+    - '4849'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: dynamodb-in-backup-plan
+      Source:
+        Owner: AWS
+        SourceIdentifier: DYNAMODB_IN_BACKUP_PLAN
+      Description: MUST 22.1.26.C.01[CID:4849]| Enterprise systems security/Cloud Computing/Backup, Recovery Archiving and Data Remanence
+  EbsInBackupPlan:
+    Condition: RegSvcValConfPackAlwaysFalse
+    Controls:
+    - '4849'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: ebs-in-backup-plan
+      Source:
+        Owner: AWS
+        SourceIdentifier: EBS_IN_BACKUP_PLAN
+      Description: MUST 22.1.26.C.01[CID:4849]| Enterprise systems security/Cloud Computing/Backup, Recovery Archiving and Data Remanence
+  EfsInBackupPlan:
+    Condition: RegSvcValConfPackAlwaysFalse
+    Controls:
+    - '4849'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: efs-in-backup-plan
+      Source:
+        Owner: AWS
+        SourceIdentifier: EFS_IN_BACKUP_PLAN
+      Description: MUST 22.1.26.C.01[CID:4849]| Enterprise systems security/Cloud Computing/Backup, Recovery Archiving and Data Remanence
+  RdsClusterMultiAzEnabled:
+    Condition: checkRdsClusterMultiAzEnabled
+    Controls:
+    - '4829'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: rds-cluster-multi-az-enabled
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::RDS::DBCluster
+      Source:
+        Owner: AWS
+        SourceIdentifier: RDS_CLUSTER_MULTI_AZ_ENABLED
+      Description: MUST 22.1.23.C.01[CID:4829]| Enterprise systems security/Cloud Computing/System Availability
+  RdsInBackupPlan:
+    Condition: RegSvcValConfPackAlwaysFalse
+    Controls:
+    - '4849'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: rds-in-backup-plan
+      Source:
+        Owner: AWS
+        SourceIdentifier: RDS_IN_BACKUP_PLAN
+      Description: MUST 22.1.26.C.01[CID:4849]| Enterprise systems security/Cloud Computing/Backup, Recovery Archiving and Data Remanence
+  RdsMultiAzSupport:
+    Condition: checkRdsMultiAzSupport
+    Controls:
+    - '4829'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: rds-multi-az-support
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::RDS::DBInstance
+      Source:
+        Owner: AWS
+        SourceIdentifier: RDS_MULTI_AZ_SUPPORT
+      Description: MUST 22.1.23.C.01[CID:4829]| Enterprise systems security/Cloud Computing/System Availability
+  S3BucketVersioningEnabled:
+    Condition: checkS3BucketVersioningEnabled
+    Controls:
+    - '4849'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: s3-bucket-versioning-enabled
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::S3::Bucket
+      Source:
+        Owner: AWS
+        SourceIdentifier: S3_BUCKET_VERSIONING_ENABLED
+      Description: MUST 22.1.26.C.01[CID:4849]| Enterprise systems security/Cloud Computing/Backup, Recovery Archiving and Data Remanence
+  S3DefaultEncryptionKms:
+    Condition: RegSvcValConfPackAlwaysFalse
+    Controls:
+    - '2082'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: s3-default-encryption-kms
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::S3::Bucket
+      Source:
+        Owner: AWS
+        SourceIdentifier: S3_DEFAULT_ENCRYPTION_KMS
+      Description: SHOULD 17.1.53.C.04[CID:2082]| Cryptography/Cryptographic Fundamentals/Reducing storage and physical transfer requirements
+  SnsEncryptedKms:
+    Condition: checkSnsEncryptedKms
+    Controls:
+    - '4839'
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: sns-encrypted-kms
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::SNS::Topic
+      Source:
+        Owner: AWS
+        SourceIdentifier: SNS_ENCRYPTED_KMS
+      Description: SHOULD 22.1.24.C.04[CID:4839]| Enterprise systems security/Cloud Computing/Unauthorised Access

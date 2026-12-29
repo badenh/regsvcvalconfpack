@@ -1,13 +1,13 @@
 # regsvcvalconfpack: modified Conformance Pack
 # tool: regsvcvalconfpack
 # tool_version: 0.1.0
-# run_at_utc: 2026-12-09T23:03:15+00:00
+# run_at_utc: 2026-12-29T05:29:30+00:00
 # input: /Users/badenh/claudetemp/regsvcvalconfpack/samples/Operational-Best-Practices-for-RBI-MasterDirection.yaml
 # input_sha256: 7cd25af0f0b51f28415fed4f015f4c6d34cf01a283473aba24218df7543cb10f
 # target_region: ap-south-1
-# ctrlcat_snapshot_date: 2026-12-09
-# ctrlcat_sealed_at: 2026-12-09T20:22:41+00:00
-# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-09
+# ctrlcat_snapshot_date: 2026-12-29
+# ctrlcat_sealed_at: 2026-12-29T03:29:32+00:00
+# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-29
 # mutation_mode: condition
 # cli_args: {'input': 'samples/Operational-Best-Practices-for-RBI-MasterDirection.yaml', 'target': 'ap-south-1', 'analysis': 'out/rbi__ap-south-1.md', 'analysis_format': 'both', 'output': 'out/rbi__ap-south-1.modified.yaml', 'mutation_mode': 'condition', 'ctrlcat_snapshot': '/tmp/awsctrlcat/data', 'builder_rules': '/tmp/awsconfpackrulelens-builder', 'no_fallback': False}
 #

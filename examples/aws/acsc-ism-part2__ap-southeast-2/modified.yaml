@@ -1,0 +1,154 @@
+# regsvcvalconfpack: modified Conformance Pack
+# tool: regsvcvalconfpack
+# tool_version: 0.1.0
+# run_at_utc: 2026-12-29T05:29:32+00:00
+# input: /Users/badenh/claudetemp/regsvcvalconfpack/samples/Operational-Best-Practices-for-ACSC-ISM-Part2.yaml
+# input_sha256: e6430b78ed73114c8cc3b4af6c9680e493b991ee92235ca6e0d3473f561e34b9
+# target_region: ap-southeast-2
+# ctrlcat_snapshot_date: 2026-12-29
+# ctrlcat_sealed_at: 2026-12-29T03:29:32+00:00
+# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-29
+# mutation_mode: condition
+# cli_args: {'input': 'samples/Operational-Best-Practices-for-ACSC-ISM-Part2.yaml', 'target': 'ap-southeast-2', 'analysis': 'out/acsc-ism-part2__ap-southeast-2.md', 'analysis_format': 'both', 'output': 'out/acsc-ism-part2__ap-southeast-2.modified.yaml', 'mutation_mode': 'condition', 'ctrlcat_snapshot': '/tmp/awsctrlcat/data', 'builder_rules': '/tmp/awsconfpackrulelens-builder', 'no_fallback': False}
+#
+Resources:
+  AppMeshVirtualGatewayTLS1984:
+    Properties:
+      ConfigRuleName: appmesh-virtual-gateway-backend-defaults-tls-1984
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::AppMesh::VirtualGateway
+      Source:
+        Owner: AWS
+        SourceIdentifier: APPMESH_VIRTUAL_GATEWAY_BACKEND_DEFAULTS_TLS
+    Type: AWS::Config::ConfigRule
+  AppMeshVirtualNodeTLS1984:
+    Properties:
+      ConfigRuleName: appmesh-virtual-node-backend-defaults-tls-on-1984
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::AppMesh::VirtualNode
+      Source:
+        Owner: AWS
+        SourceIdentifier: APPMESH_VIRTUAL_NODE_BACKEND_DEFAULTS_TLS_ON
+    Type: AWS::Config::ConfigRule
+  MSKInClusterNodeRequireTLS1984:
+    Properties:
+      ConfigRuleName: msk-in-cluster-node-require-tls-1984
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::MSK::Cluster
+      Source:
+        Owner: AWS
+        SourceIdentifier: MSK_IN_CLUSTER_NODE_REQUIRE_TLS
+    Type: AWS::Config::ConfigRule
+  RDSMySQLEncryptedTransit1984:
+    Properties:
+      ConfigRuleName: rds-mysql-instance-encrypted-in-transit-1984
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::RDS::DBInstance
+      Source:
+        Owner: AWS
+        SourceIdentifier: RDS_MYSQL_INSTANCE_ENCRYPTED_IN_TRANSIT
+    Type: AWS::Config::ConfigRule
+  RDSPostgresEncryptedTransit1984:
+    Properties:
+      ConfigRuleName: rds-postgres-instance-encrypted-in-transit-1984
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::RDS::DBInstance
+      Source:
+        Owner: AWS
+        SourceIdentifier: RDS_POSTGRES_INSTANCE_ENCRYPTED_IN_TRANSIT
+    Type: AWS::Config::ConfigRule
+  EBSSnapshotPublicRestorable1985:
+    Properties:
+      ConfigRuleName: ebs-snapshot-public-restorable-check-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::EC2::Snapshot
+      Source:
+        Owner: AWS
+        SourceIdentifier: EBS_SNAPSHOT_PUBLIC_RESTORABLE_CHECK
+    Type: AWS::Config::ConfigRule
+  S3BucketMFADelete1985:
+    Properties:
+      ConfigRuleName: s3-bucket-mfa-delete-enabled-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::S3::Bucket
+      Source:
+        Owner: AWS
+        SourceIdentifier: S3_BUCKET_MFA_DELETE_ENABLED
+    Type: AWS::Config::ConfigRule
+  S3BucketPublicReadProhibited1985:
+    Properties:
+      ConfigRuleName: s3-bucket-public-read-prohibited-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::S3::Bucket
+      Source:
+        Owner: AWS
+        SourceIdentifier: S3_BUCKET_PUBLIC_READ_PROHIBITED
+    Type: AWS::Config::ConfigRule
+  S3BucketPublicWriteProhibited1985:
+    Properties:
+      ConfigRuleName: s3-bucket-public-write-prohibited-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::S3::Bucket
+      Source:
+        Owner: AWS
+        SourceIdentifier: S3_BUCKET_PUBLIC_WRITE_PROHIBITED
+    Type: AWS::Config::ConfigRule
+  AuroraResourcesInLogicallyAirGappedVault1985:
+    Properties:
+      ConfigRuleName: aurora-resources-in-logically-air-gapped-vault-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::RDS::DBCluster
+      Source:
+        Owner: AWS
+        SourceIdentifier: AURORA_RESOURCES_IN_LOGICALLY_AIR_GAPPED_VAULT
+    Type: AWS::Config::ConfigRule
+  EBSResourcesInLogicallyAirGappedVault1985:
+    Properties:
+      ConfigRuleName: ebs-resources-in-logically-air-gapped-vault-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::EC2::Volume
+      Source:
+        Owner: AWS
+        SourceIdentifier: EBS_RESOURCES_IN_LOGICALLY_AIR_GAPPED_VAULT
+    Type: AWS::Config::ConfigRule
+  EC2ResourcesInLogicallyAirGappedVault1985:
+    Properties:
+      ConfigRuleName: ec2-resources-in-logically-air-gapped-vault-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::EC2::Instance
+      Source:
+        Owner: AWS
+        SourceIdentifier: EC2_RESOURCES_IN_LOGICALLY_AIR_GAPPED_VAULT
+    Type: AWS::Config::ConfigRule
+  EFSResourcesInLogicallyAirGappedVault1985:
+    Properties:
+      ConfigRuleName: efs-resources-in-logically-air-gapped-vault-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::EFS::FileSystem
+      Source:
+        Owner: AWS
+        SourceIdentifier: EFS_RESOURCES_IN_LOGICALLY_AIR_GAPPED_VAULT
+    Type: AWS::Config::ConfigRule
+  S3ResourcesInLogicallyAirGappedVault1985:
+    Properties:
+      ConfigRuleName: s3-resources-in-logically-air-gapped-vault-1985
+      Scope:
+        ComplianceResourceTypes:
+        - AWS::S3::Bucket
+      Source:
+        Owner: AWS
+        SourceIdentifier: S3_RESOURCES_IN_LOGICALLY_AIR_GAPPED_VAULT
+    Type: AWS::Config::ConfigRule

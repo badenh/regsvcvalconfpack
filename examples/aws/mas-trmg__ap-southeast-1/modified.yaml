@@ -1,13 +1,13 @@
 # regsvcvalconfpack: modified Conformance Pack
 # tool: regsvcvalconfpack
 # tool_version: 0.1.0
-# run_at_utc: 2026-12-09T23:03:15+00:00
+# run_at_utc: 2026-12-29T05:29:29+00:00
 # input: /Users/badenh/claudetemp/regsvcvalconfpack/samples/Operational-Best-Practices-for-MAS-TRMG.yaml
 # input_sha256: d78ffbc6f9d1a7a69e8f77af23b5f901acbf084705793ab543b33773844d0ceb
 # target_region: ap-southeast-1
-# ctrlcat_snapshot_date: 2026-12-09
-# ctrlcat_sealed_at: 2026-12-09T20:22:41+00:00
-# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-09
+# ctrlcat_snapshot_date: 2026-12-29
+# ctrlcat_sealed_at: 2026-12-29T03:29:32+00:00
+# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-29
 # mutation_mode: condition
 # cli_args: {'input': 'samples/Operational-Best-Practices-for-MAS-TRMG.yaml', 'target': 'ap-southeast-1', 'analysis': 'out/mas-trmg__ap-southeast-1.md', 'analysis_format': 'both', 'output': 'out/mas-trmg__ap-southeast-1.modified.yaml', 'mutation_mode': 'condition', 'ctrlcat_snapshot': '/tmp/awsctrlcat/data', 'builder_rules': '/tmp/awsconfpackrulelens-builder', 'no_fallback': False}
 #

@@ -1,58 +1,58 @@
 # regsvcvalconfpack: modified Conformance Pack
 # tool: regsvcvalconfpack
 # tool_version: 0.1.0
-# run_at_utc: 2026-12-09T23:03:16+00:00
+# run_at_utc: 2026-12-29T05:29:31+00:00
 # input: /Users/badenh/claudetemp/regsvcvalconfpack/samples/Operational-Best-Practices-for-CCN-ENS-Medium.yaml
 # input_sha256: 95f4aa7e45a8598c6079edd5b929e0d270ff0484d1a87e45dbbb42465ce100d1
 # target_region: eu-south-2
-# ctrlcat_snapshot_date: 2026-12-09
-# ctrlcat_sealed_at: 2026-12-09T20:22:41+00:00
-# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-09
+# ctrlcat_snapshot_date: 2026-12-29
+# ctrlcat_sealed_at: 2026-12-29T03:29:32+00:00
+# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-29
 # mutation_mode: condition
 # cli_args: {'input': 'samples/Operational-Best-Practices-for-CCN-ENS-Medium.yaml', 'target': 'eu-south-2', 'analysis': 'out/ccn-ens__eu-south-2.md', 'analysis_format': 'both', 'output': 'out/ccn-ens__eu-south-2.modified.yaml', 'mutation_mode': 'condition', 'ctrlcat_snapshot': '/tmp/awsctrlcat/data', 'builder_rules': '/tmp/awsconfpackrulelens-builder', 'no_fallback': False}
 #
 # Blocked rules (41):
-#   - AlbWafEnabled: Control arn:aws:controlcatalog:::control/cbjkljv39xm9pnuitpntsm4xd not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - DmsReplicationNotPublic: Control arn:aws:controlcatalog:::control/dekrrxbiux86m6jdowdsbamze not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - DynamodbInBackupPlan: Control arn:aws:controlcatalog:::control/dm91qhaj7bjtyrovbq0szj49u not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - DynamodbTableEncryptedKms: Control arn:aws:controlcatalog:::control/a0ufrfbomg90qbskltuop262u not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - EbsInBackupPlan: Control arn:aws:controlcatalog:::control/129gcq7rggc9ej3wpxym6renr not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - EbsSnapshotPublicRestorableCheck: Control arn:aws:controlcatalog:::control/87qo8rsoettjrxjevmjqcw1tu not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - Ec2ManagedinstanceAssociationComplianceStatusCheck: Control arn:aws:controlcatalog:::control/23cehjs5sagfqbdqtwk6tf8xd not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - Ec2ManagedinstancePatchComplianceStatusCheck: Control arn:aws:controlcatalog:::control/9x8bliurtv4otol02qs02pgrf not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - Ec2SecurityGroupAttachedToEniPeriodic: Control arn:aws:controlcatalog:::control/3uodvflcgudotpmen8m6gpg9w not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - ElasticsearchInVpcOnly: Control arn:aws:controlcatalog:::control/2civrte1w8tqff4vbtzdl4abq not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - ElbAcmCertificateRequired: Control arn:aws:controlcatalog:::control/1e98pqwnhavm1drjqn1sc8mnr not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - Elbv2AcmCertificateRequired: Control arn:aws:controlcatalog:::control/aazzef7lptl5umta6690p6u5c not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - EmrMasterNoPublicIp: Control arn:aws:controlcatalog:::control/5cnql6so7p7bs0khdjodjr9e2 not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - IamPolicyNoStatementsWithAdminAccess: Control arn:aws:controlcatalog:::control/byrg7iwyl4azhecyhqtq8ocw1 not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - IamPolicyNoStatementsWithFullAccess: Control arn:aws:controlcatalog:::control/1y2qzm1bd1pnickalkqh0613s not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - IamRootAccessKeyCheck: Control arn:aws:controlcatalog:::control/9utgo6tl86bg3e9jaq073vmqw not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - IamUserMfaEnabled: Control arn:aws:controlcatalog:::control/7z1uzm6s8qk7ym7m0sm56cq0u not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - InternetGatewayAuthorizedVpcOnly: Control arn:aws:controlcatalog:::control/1d908j9c0qtyr5vq7mora1ht2 not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - KmsCmkNotScheduledForDeletion: Control arn:aws:controlcatalog:::control/4kbh6euysu0ufxhdzh76kq6rd not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - LambdaFunctionPublicAccessProhibited: Control arn:aws:controlcatalog:::control/b2gzofz99eb7nsuj5g8wcimse not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - MfaEnabledForIamConsoleAccess: Control arn:aws:controlcatalog:::control/1fvktjhpo9wdpt3pjb2wsz7nt not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - NoUnrestrictedRouteToIgw: Control arn:aws:controlcatalog:::control/b8pjfqosgkgknznstduvel4rh not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - OpensearchEncryptedAtRest: Control arn:aws:controlcatalog:::control/70u9gks728rcr33237rckvzbo not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - OpensearchInVpcOnly: Control arn:aws:controlcatalog:::control/eii6ethb01dgch5ruy0ycag5g not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - OpensearchLogsToCloudwatch: Control arn:aws:controlcatalog:::control/busl8v9ammpova2fu55ho38xr not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - OpensearchNodeToNodeEncryptionCheck: Control arn:aws:controlcatalog:::control/6zhndmw4dunmhrc0kgb7hbs4q not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - RdsInBackupPlan: Control arn:aws:controlcatalog:::control/65zs7yhokrozr3ejpr072fj2r not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - RdsInstancePublicAccessCheck: Control arn:aws:controlcatalog:::control/4jc77cq1lcr7g64xywwypykv8 not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - RdsSnapshotsPublicProhibited: Control arn:aws:controlcatalog:::control/1h4eyqyyonp19dlrreqf1i3w0 not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - RdsStorageEncrypted: Control arn:aws:controlcatalog:::control/e34kieahgkm0lggs5g0s412jt not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - RedshiftClusterPublicAccessCheck: Control arn:aws:controlcatalog:::control/1oxkwnc4hwhi2ndv6ekwy7np7 not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - S3AccountLevelPublicAccessBlocksPeriodic: Control arn:aws:controlcatalog:::control/6wmutsohbkwhfw6sf7cbt5e81 not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - S3BucketDefaultLockEnabled: Control arn:aws:controlcatalog:::control/ekmem2ri1kf0s2ff4gfcdfkyh not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - S3BucketPolicyGranteeCheck: Control arn:aws:controlcatalog:::control/6cxj9kl0x1rhagbipexjockey not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - S3BucketServerSideEncryptionEnabled: Control arn:aws:controlcatalog:::control/d4wgeffz6izrb627c2yb8nq8d not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - SagemakerEndpointConfigurationKmsKeyConfigured: Control arn:aws:controlcatalog:::control/i4cdcl01auws2k0z9x9nt0ka not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - SagemakerNotebookInstanceKmsKeyConfigured: Control arn:aws:controlcatalog:::control/3b7ib9mi87kcw90atgx2nboax not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - SagemakerNotebookNoDirectInternetAccess: Control arn:aws:controlcatalog:::control/66gfl06uj1v999z53szvu0exa not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - SecurityhubEnabled: Control arn:aws:controlcatalog:::control/1klk5z4sby5l0cfx65dmq2dsk not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - SnsEncryptedKms: Control arn:aws:controlcatalog:::control/bn8ygh3zsy33drdeojmu09a4z not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
-#   - Wafv2LoggingEnabled: Control arn:aws:controlcatalog:::control/e2295tj5r7h3b8s220ma33bxd not available in eu-south-2 per ctrlcat snapshot 2026-12-09.
+#   - AlbWafEnabled: Control arn:aws:controlcatalog:::control/cbjkljv39xm9pnuitpntsm4xd not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - DmsReplicationNotPublic: Control arn:aws:controlcatalog:::control/dekrrxbiux86m6jdowdsbamze not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - DynamodbInBackupPlan: Control arn:aws:controlcatalog:::control/dm91qhaj7bjtyrovbq0szj49u not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - DynamodbTableEncryptedKms: Control arn:aws:controlcatalog:::control/a0ufrfbomg90qbskltuop262u not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - EbsInBackupPlan: Control arn:aws:controlcatalog:::control/129gcq7rggc9ej3wpxym6renr not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - EbsSnapshotPublicRestorableCheck: Control arn:aws:controlcatalog:::control/87qo8rsoettjrxjevmjqcw1tu not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - Ec2ManagedinstanceAssociationComplianceStatusCheck: Control arn:aws:controlcatalog:::control/23cehjs5sagfqbdqtwk6tf8xd not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - Ec2ManagedinstancePatchComplianceStatusCheck: Control arn:aws:controlcatalog:::control/9x8bliurtv4otol02qs02pgrf not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - Ec2SecurityGroupAttachedToEniPeriodic: Control arn:aws:controlcatalog:::control/3uodvflcgudotpmen8m6gpg9w not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - ElasticsearchInVpcOnly: Control arn:aws:controlcatalog:::control/2civrte1w8tqff4vbtzdl4abq not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - ElbAcmCertificateRequired: Control arn:aws:controlcatalog:::control/1e98pqwnhavm1drjqn1sc8mnr not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - Elbv2AcmCertificateRequired: Control arn:aws:controlcatalog:::control/aazzef7lptl5umta6690p6u5c not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - EmrMasterNoPublicIp: Control arn:aws:controlcatalog:::control/5cnql6so7p7bs0khdjodjr9e2 not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - IamPolicyNoStatementsWithAdminAccess: Control arn:aws:controlcatalog:::control/byrg7iwyl4azhecyhqtq8ocw1 not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - IamPolicyNoStatementsWithFullAccess: Control arn:aws:controlcatalog:::control/1y2qzm1bd1pnickalkqh0613s not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - IamRootAccessKeyCheck: Control arn:aws:controlcatalog:::control/9utgo6tl86bg3e9jaq073vmqw not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - IamUserMfaEnabled: Control arn:aws:controlcatalog:::control/7z1uzm6s8qk7ym7m0sm56cq0u not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - InternetGatewayAuthorizedVpcOnly: Control arn:aws:controlcatalog:::control/1d908j9c0qtyr5vq7mora1ht2 not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - KmsCmkNotScheduledForDeletion: Control arn:aws:controlcatalog:::control/4kbh6euysu0ufxhdzh76kq6rd not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - LambdaFunctionPublicAccessProhibited: Control arn:aws:controlcatalog:::control/b2gzofz99eb7nsuj5g8wcimse not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - MfaEnabledForIamConsoleAccess: Control arn:aws:controlcatalog:::control/1fvktjhpo9wdpt3pjb2wsz7nt not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - NoUnrestrictedRouteToIgw: Control arn:aws:controlcatalog:::control/b8pjfqosgkgknznstduvel4rh not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - OpensearchEncryptedAtRest: Control arn:aws:controlcatalog:::control/70u9gks728rcr33237rckvzbo not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - OpensearchInVpcOnly: Control arn:aws:controlcatalog:::control/eii6ethb01dgch5ruy0ycag5g not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - OpensearchLogsToCloudwatch: Control arn:aws:controlcatalog:::control/busl8v9ammpova2fu55ho38xr not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - OpensearchNodeToNodeEncryptionCheck: Control arn:aws:controlcatalog:::control/6zhndmw4dunmhrc0kgb7hbs4q not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - RdsInBackupPlan: Control arn:aws:controlcatalog:::control/65zs7yhokrozr3ejpr072fj2r not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - RdsInstancePublicAccessCheck: Control arn:aws:controlcatalog:::control/4jc77cq1lcr7g64xywwypykv8 not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - RdsSnapshotsPublicProhibited: Control arn:aws:controlcatalog:::control/1h4eyqyyonp19dlrreqf1i3w0 not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - RdsStorageEncrypted: Control arn:aws:controlcatalog:::control/e34kieahgkm0lggs5g0s412jt not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - RedshiftClusterPublicAccessCheck: Control arn:aws:controlcatalog:::control/1oxkwnc4hwhi2ndv6ekwy7np7 not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - S3AccountLevelPublicAccessBlocksPeriodic: Control arn:aws:controlcatalog:::control/6wmutsohbkwhfw6sf7cbt5e81 not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - S3BucketDefaultLockEnabled: Control arn:aws:controlcatalog:::control/ekmem2ri1kf0s2ff4gfcdfkyh not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - S3BucketPolicyGranteeCheck: Control arn:aws:controlcatalog:::control/6cxj9kl0x1rhagbipexjockey not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - S3BucketServerSideEncryptionEnabled: Control arn:aws:controlcatalog:::control/d4wgeffz6izrb627c2yb8nq8d not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - SagemakerEndpointConfigurationKmsKeyConfigured: Control arn:aws:controlcatalog:::control/i4cdcl01auws2k0z9x9nt0ka not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - SagemakerNotebookInstanceKmsKeyConfigured: Control arn:aws:controlcatalog:::control/3b7ib9mi87kcw90atgx2nboax not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - SagemakerNotebookNoDirectInternetAccess: Control arn:aws:controlcatalog:::control/66gfl06uj1v999z53szvu0exa not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - SecurityhubEnabled: Control arn:aws:controlcatalog:::control/1klk5z4sby5l0cfx65dmq2dsk not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - SnsEncryptedKms: Control arn:aws:controlcatalog:::control/bn8ygh3zsy33drdeojmu09a4z not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
+#   - Wafv2LoggingEnabled: Control arn:aws:controlcatalog:::control/e2295tj5r7h3b8s220ma33bxd not available in eu-south-2 per ctrlcat snapshot 2026-12-29.
 Parameters:
   IamPasswordPolicyParamMaxPasswordAge:
     Default: '365'

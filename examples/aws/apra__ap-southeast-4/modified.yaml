@@ -1,45 +1,45 @@
 # regsvcvalconfpack: modified Conformance Pack
 # tool: regsvcvalconfpack
 # tool_version: 0.1.0
-# run_at_utc: 2026-12-09T23:03:16+00:00
+# run_at_utc: 2026-12-29T05:29:31+00:00
 # input: /Users/badenh/claudetemp/regsvcvalconfpack/samples/Operational-Best-Practices-for-APRA-CPG-234.yaml
 # input_sha256: f189586f4c012467db9008662aa666a0e12d11a148a13d4246aea6092ef49504
 # target_region: ap-southeast-4
-# ctrlcat_snapshot_date: 2026-12-09
-# ctrlcat_sealed_at: 2026-12-09T20:22:41+00:00
-# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-09
+# ctrlcat_snapshot_date: 2026-12-29
+# ctrlcat_sealed_at: 2026-12-29T03:29:32+00:00
+# ctrlcat_source: /tmp/awsctrlcat/data/snapshots/2026-12-29
 # mutation_mode: condition
 # cli_args: {'input': 'samples/Operational-Best-Practices-for-APRA-CPG-234.yaml', 'target': 'ap-southeast-4', 'analysis': 'out/apra__ap-southeast-4.md', 'analysis_format': 'both', 'output': 'out/apra__ap-southeast-4.modified.yaml', 'mutation_mode': 'condition', 'ctrlcat_snapshot': '/tmp/awsctrlcat/data', 'builder_rules': '/tmp/awsconfpackrulelens-builder', 'no_fallback': False}
 #
 # Blocked rules (28):
-#   - AutoscalingLaunchConfigPublicIpDisabled: Control arn:aws:controlcatalog:::control/aemn4s3hxv9erree434pvjboi not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - BeanstalkEnhancedHealthReportingEnabled: Control arn:aws:controlcatalog:::control/dw4ny8jtkvna1j52wkfahm0c5 not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - DmsReplicationNotPublic: Control arn:aws:controlcatalog:::control/dekrrxbiux86m6jdowdsbamze not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - DynamodbInBackupPlan: Control arn:aws:controlcatalog:::control/dm91qhaj7bjtyrovbq0szj49u not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - EbsInBackupPlan: Control arn:aws:controlcatalog:::control/129gcq7rggc9ej3wpxym6renr not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - Ec2ManagedinstanceAssociationComplianceStatusCheck: Control arn:aws:controlcatalog:::control/23cehjs5sagfqbdqtwk6tf8xd not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - ElasticsearchInVpcOnly: Control arn:aws:controlcatalog:::control/2civrte1w8tqff4vbtzdl4abq not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - Elbv2AcmCertificateRequired: Control arn:aws:controlcatalog:::control/aazzef7lptl5umta6690p6u5c not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - EmrMasterNoPublicIp: Control arn:aws:controlcatalog:::control/5cnql6so7p7bs0khdjodjr9e2 not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - IamNoInlinePolicyCheck: Control arn:aws:controlcatalog:::control/bi738zni6ovf9d6dagobqtk6g not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - IamPolicyNoStatementsWithAdminAccess: Control arn:aws:controlcatalog:::control/byrg7iwyl4azhecyhqtq8ocw1 not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - IamPolicyNoStatementsWithFullAccess: Control arn:aws:controlcatalog:::control/1y2qzm1bd1pnickalkqh0613s not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - IamUserGroupMembershipCheck: Control arn:aws:controlcatalog:::control/36e8sbe5pvii5djj6ladnb4kj not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - IamUserMfaEnabled: Control arn:aws:controlcatalog:::control/7z1uzm6s8qk7ym7m0sm56cq0u not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - IamUserNoPoliciesCheck: Control arn:aws:controlcatalog:::control/edlyctp7fji2loww5ndk0ym5w not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - MfaEnabledForIamConsoleAccess: Control arn:aws:controlcatalog:::control/1fvktjhpo9wdpt3pjb2wsz7nt not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - OpensearchEncryptedAtRest: Control arn:aws:controlcatalog:::control/70u9gks728rcr33237rckvzbo not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - OpensearchInVpcOnly: Control arn:aws:controlcatalog:::control/eii6ethb01dgch5ruy0ycag5g not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - OpensearchLogsToCloudwatch: Control arn:aws:controlcatalog:::control/busl8v9ammpova2fu55ho38xr not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - OpensearchNodeToNodeEncryptionCheck: Control arn:aws:controlcatalog:::control/6zhndmw4dunmhrc0kgb7hbs4q not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - RdsInBackupPlan: Control arn:aws:controlcatalog:::control/65zs7yhokrozr3ejpr072fj2r not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - RdsClusterMultiAzEnabled: Control arn:aws:controlcatalog:::control/4riakbawonwv6y4kfjj1y0lsq not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - RdsSnapshotsPublicProhibited: Control arn:aws:controlcatalog:::control/1h4eyqyyonp19dlrreqf1i3w0 not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - SagemakerEndpointConfigurationKmsKeyConfigured: Control arn:aws:controlcatalog:::control/i4cdcl01auws2k0z9x9nt0ka not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - SagemakerNotebookInstanceKmsKeyConfigured: Control arn:aws:controlcatalog:::control/3b7ib9mi87kcw90atgx2nboax not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - SagemakerNotebookNoDirectInternetAccess: Control arn:aws:controlcatalog:::control/66gfl06uj1v999z53szvu0exa not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - SecurityhubEnabled: Control arn:aws:controlcatalog:::control/1klk5z4sby5l0cfx65dmq2dsk not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
-#   - Wafv2LoggingEnabled: Control arn:aws:controlcatalog:::control/e2295tj5r7h3b8s220ma33bxd not available in ap-southeast-4 per ctrlcat snapshot 2026-12-09.
+#   - AutoscalingLaunchConfigPublicIpDisabled: Control arn:aws:controlcatalog:::control/aemn4s3hxv9erree434pvjboi not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - BeanstalkEnhancedHealthReportingEnabled: Control arn:aws:controlcatalog:::control/dw4ny8jtkvna1j52wkfahm0c5 not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - DmsReplicationNotPublic: Control arn:aws:controlcatalog:::control/dekrrxbiux86m6jdowdsbamze not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - DynamodbInBackupPlan: Control arn:aws:controlcatalog:::control/dm91qhaj7bjtyrovbq0szj49u not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - EbsInBackupPlan: Control arn:aws:controlcatalog:::control/129gcq7rggc9ej3wpxym6renr not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - Ec2ManagedinstanceAssociationComplianceStatusCheck: Control arn:aws:controlcatalog:::control/23cehjs5sagfqbdqtwk6tf8xd not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - ElasticsearchInVpcOnly: Control arn:aws:controlcatalog:::control/2civrte1w8tqff4vbtzdl4abq not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - Elbv2AcmCertificateRequired: Control arn:aws:controlcatalog:::control/aazzef7lptl5umta6690p6u5c not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - EmrMasterNoPublicIp: Control arn:aws:controlcatalog:::control/5cnql6so7p7bs0khdjodjr9e2 not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - IamNoInlinePolicyCheck: Control arn:aws:controlcatalog:::control/bi738zni6ovf9d6dagobqtk6g not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - IamPolicyNoStatementsWithAdminAccess: Control arn:aws:controlcatalog:::control/byrg7iwyl4azhecyhqtq8ocw1 not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - IamPolicyNoStatementsWithFullAccess: Control arn:aws:controlcatalog:::control/1y2qzm1bd1pnickalkqh0613s not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - IamUserGroupMembershipCheck: Control arn:aws:controlcatalog:::control/36e8sbe5pvii5djj6ladnb4kj not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - IamUserMfaEnabled: Control arn:aws:controlcatalog:::control/7z1uzm6s8qk7ym7m0sm56cq0u not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - IamUserNoPoliciesCheck: Control arn:aws:controlcatalog:::control/edlyctp7fji2loww5ndk0ym5w not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - MfaEnabledForIamConsoleAccess: Control arn:aws:controlcatalog:::control/1fvktjhpo9wdpt3pjb2wsz7nt not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - OpensearchEncryptedAtRest: Control arn:aws:controlcatalog:::control/70u9gks728rcr33237rckvzbo not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - OpensearchInVpcOnly: Control arn:aws:controlcatalog:::control/eii6ethb01dgch5ruy0ycag5g not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - OpensearchLogsToCloudwatch: Control arn:aws:controlcatalog:::control/busl8v9ammpova2fu55ho38xr not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - OpensearchNodeToNodeEncryptionCheck: Control arn:aws:controlcatalog:::control/6zhndmw4dunmhrc0kgb7hbs4q not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - RdsInBackupPlan: Control arn:aws:controlcatalog:::control/65zs7yhokrozr3ejpr072fj2r not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - RdsClusterMultiAzEnabled: Control arn:aws:controlcatalog:::control/4riakbawonwv6y4kfjj1y0lsq not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - RdsSnapshotsPublicProhibited: Control arn:aws:controlcatalog:::control/1h4eyqyyonp19dlrreqf1i3w0 not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - SagemakerEndpointConfigurationKmsKeyConfigured: Control arn:aws:controlcatalog:::control/i4cdcl01auws2k0z9x9nt0ka not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - SagemakerNotebookInstanceKmsKeyConfigured: Control arn:aws:controlcatalog:::control/3b7ib9mi87kcw90atgx2nboax not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - SagemakerNotebookNoDirectInternetAccess: Control arn:aws:controlcatalog:::control/66gfl06uj1v999z53szvu0exa not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - SecurityhubEnabled: Control arn:aws:controlcatalog:::control/1klk5z4sby5l0cfx65dmq2dsk not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
+#   - Wafv2LoggingEnabled: Control arn:aws:controlcatalog:::control/e2295tj5r7h3b8s220ma33bxd not available in ap-southeast-4 per ctrlcat snapshot 2026-12-29.
 Parameters:
   AccessKeysRotatedParamMaxAccessKeyAge:
     Default: '90'
