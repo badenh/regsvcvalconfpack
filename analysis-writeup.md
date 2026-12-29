@@ -4,7 +4,7 @@ Author: Baden Hughes (https://www.linkedin.com/in/badenhughes)
 
 Last captured: 2026-12-29
 
-Credits: Data all comes from AWS public sources, plus some sibling services I've been building along the way at [awsctrlcatlens.com](https://awsctrlcatlens.com) and [confpackrulebase.com](https://confpackrulebase.com). The scoring is produced by [regsvcvalconfpack](https://github.com/badenh/regsvcvalconfpack); the raw outputs are checked into that repo under `examples/`. Code was hacked together with Claude. All the thinking and writing here is human.
+Credits: Data all comes from AWS public sources, plus some sibling services I've been building along the way at [awsctrlcatlens.com](https://awsctrlcatlens.com) and [confpackrulebase.com](https://confpackrulebase.com) - more on them later. The analysis and scoring is produced by [regsvcvalconfpack](https://github.com/badenh/regsvcvalconfpack); the raw outputs are checked into that repo under `examples/`. Code was hacked together with Claude. All thinking/writing is a human, not AI.
 
 ## Contents
 
@@ -21,7 +21,9 @@ Credits: Data all comes from AWS public sources, plus some sibling services I've
 
 AWS publishes a couple of dozen Conformance Packs that map onto specific national or jurisdictional compliance frameworks. There's a MAS pack for Singapore, a BNM pack for Malaysia, two RBI packs for India, an APRA pack and a pair of ACSC packs for Australia, an NZISM pair for New Zealand, Germany C5, UK NCSC, Spain CCN-ENS, Canada CCCS, four US ones (FFIEC, HIPAA, CISA, NERC-CIP), and so on.
 
-The logical relationship between any one of these packs and "the AWS region you'd deploy it in" is usually obvious - you'd put the Singapore pack in the Singapore region, the German pack in Frankfurt, the Canadian pack in Montreal. What's less obvious is whether that pairing actually works end-to-end. A pack is a hundred-plus Config rules, each rule points at an underlying AWS service, and AWS doesn't ship every service to every region on day one. So the question I wanted to answer, in a slightly more general form than any individual customer ever asks it, is: given the logical pairing between a jurisdictional Conformance Pack and its region, do they actually work together, and where they don't, why.
+The logical relationship between any one of these packs and "the AWS region you'd deploy it in" is usually obvious - you'd put the Singapore pack in the Singapore region, the German pack in Frankfurt, the Canadian pack in Montreal. Why ? Because if you are using one of those regulation-aligned configuration packs that only apply in a given country, then that's where you'd deploy if there's a local AWS region. What's less obvious is whether that pairing actually works end-to-end. A pack is a hundred-plus Config rules, each rule points at an underlying AWS service, and AWS doesn't ship every service to every region on day one. 
+
+The question I wanted to answer, in a slightly more general form than any individual customer ever asks it, is: given the logical pairing between a jurisdictional Conformance Pack and its AWS region, do they actually work together, and where they don't, why.
 
 I wrote a small tool to score each rule in a pack as deployable, blocked, or something in between, pointed it at every AWS-published jurisdictional pack I could find, and the following is what came out.
 
