@@ -25,7 +25,7 @@ The logical relationship between any one of these packs and "the AWS region you'
 
 The question I wanted to answer, in a slightly more general form than any individual customer ever asks it, is: given the logical pairing between a jurisdictional Conformance Pack and its AWS region, do they actually work together, and where they don't, why.
 
-I wrote a small tool 'regsvcvalconfpack' [link] to score each rule in a pack as deployable, blocked, or something in between, pointed it at every AWS-published jurisdictional pack I could find, and the following is what came out.
+I wrote a small tool `regsvcvalconfpack` [link] to score each rule in a pack as deployable, blocked, or something in between, pointed it at the collection of AWS-published jurisdictional packs in docs andon Github, and the following is what came out.
 
 ## What a Conformance Pack actually is, and why region matters
 
@@ -69,7 +69,7 @@ The full breakdowns per rule are in the repo [link]. What I want to pull out of 
 
 ## Three things that stood out
 
-The first is the cleanest signal: **if your jurisdiction has an AWS default region (the regions that are enabled automatically on a new account), the AWS-published pack for your jurisdiction basically just works**. Singapore, Mumbai, Sydney, London, Frankfurt, Montreal, both US regions - all in the 96-100% band. Whatever residual noise is left is in the 2-4% of rules that live outside the Control Catalog's coverage and that the 'regsvcvalconfpack' fallback can't confidently place. That's not a problem; that's a data-source limitation we know about.
+The first is the cleanest signal: **if your jurisdiction has an AWS default region (the regions that are enabled automatically on a new account), the AWS-published pack for your jurisdiction basically just works**. Singapore, Mumbai, Sydney, London, Frankfurt, Montreal, both US regions - all in the 96-100% band. Whatever residual noise is left is in the 2-4% of rules that live outside the Control Catalog's coverage and that the `regsvcvalconfpack` fallback can't confidently place. That's not a problem; that's a data-source limitation we know about.
 
 The second is the opposite signal, and the one the tool is actually useful for: **if the region is an AWS opt-in region (the typically newer ones that an account has to explicitly enable), the pack loses a big chunk of coverage regardless of which pack you throw at it**. Melbourne (`ap-southeast-4`, opt-in) drops the APRA pack by 22 points against Sydney. Hyderabad (`ap-south-2`, opt-in) drops both RBI packs by 31 points against Mumbai. Calgary (`ca-west-1`, opt-in) drops the CCCS pack by 40 points against Montreal. Auckland (`ap-southeast-6`, opt-in) bottoms out around 47% on NZISM Foundation, and the NZISM Extension - which is only a dozen rules to begin with - loses two-thirds of them. Spain doesn't have a default region at all (only `eu-south-2`, opt-in), and all three CCN-ENS levels sit in the low sixties. Malaysia is an interesting case. The native BNM-RMiT pack in `ap-southeast-5` (opt-in) comes in at 55% clean - the pack is well-targeted to the jurisdiction but the region hasn't commissioned enough services yet to fully execute it.
 
@@ -106,7 +106,7 @@ The IAM "blocked" issue is worth flagging again for anyone running this on their
 
 A few possible directions.
 
-One is just more jurisdictions and more regions. I covered the English-speaking and European regulatory packs because that's what AWS publishes, but there's a second tier of customer-made and framework-owner-made packs out there that would be interesting to score. There's no shortage of regulators and regulations in the world.
+One is just more jurisdictions and more regions. I covered the English-speaking and European regulatory packs because that's what AWS publishes, but there's a very large second tier of customer-made and framework-owner-made packs out there that would be interesting to score. There's no shortage of regulators and regulations in the world.
 
 Another is tying this back into conformance pack *development or generation*. Not every regulator has an AWS-published Conformance Pack; a lot of jurisdictions don't. If you're building a pack from a framework's OSCAL catalog (or anything equivalent), it'd be useful to have region-awareness in the selection step itself rather than leaving the filtering to a validator after the fact. The validator approach gets you a deployable artifact either way, but you waste a lot of rule choices up front.
 
