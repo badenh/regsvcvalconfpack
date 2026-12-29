@@ -1,4 +1,4 @@
-# Can you actually deploy that Conformance Pack where you want to?
+# Can you actually deploy that AWS Config Conformance Pack where you want it ? If you deploy it, how much of it will work ?
 
 Author: Baden Hughes (https://www.linkedin.com/in/badenhughes)
 
