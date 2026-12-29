@@ -86,6 +86,22 @@ Source: [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rules
 | CCCS-Medium | `ca-central-1` (Montreal) | 130 | 121 | 0 | 6 | 0 | 3 | **98%** |
 | CCCS-Medium | `ca-west-1` (Calgary) | 130 | 69 | 52 | 6 | 0 | 3 | **58%** |
 
+### United States (US)
+
+Two mature US regions tested. Results are **identical** across the pair for
+every pack — full service parity between `us-east-1` and `us-west-1`.
+
+| Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| FFIEC | `us-east-1` | 122 | 115 | 0 | 6 | 0 | 1 | **99%** |
+| FFIEC | `us-west-1` | 122 | 115 | 0 | 6 | 0 | 1 | **99%** |
+| HIPAA-Security | `us-east-1` | 130 | 120 | 0 | 6 | 0 | 4 | **97%** |
+| HIPAA-Security | `us-west-1` | 130 | 120 | 0 | 6 | 0 | 4 | **97%** |
+| CISA-Cyber-Essentials | `us-east-1` | 130 | 123 | 0 | 4 | 0 | 3 | **98%** |
+| CISA-Cyber-Essentials | `us-west-1` | 130 | 123 | 0 | 4 | 0 | 3 | **98%** |
+| NERC-CIP | `us-east-1` | 62 | 60 | 0 | 1 | 0 | 1 | **98%** |
+| NERC-CIP | `us-west-1` | 62 | 60 | 0 | 1 | 0 | 1 | **98%** |
+
 ### Cross-border study (Singapore pack in Malaysian region)
 
 | Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |

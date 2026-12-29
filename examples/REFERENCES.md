@@ -27,6 +27,10 @@ All from [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rule
 | Spain | `ccn-ens-low` | `Operational-Best-Practices-for-CCN-ENS-Low.yaml` |
 | Germany | `germany-c5` | `Operational-Best-Practices-for-Germany-C5.yaml` |
 | Canada | `cccs` | `Operational-Best-Practices-for-CCCS-Medium.yaml` |
+| US | `ffiec` | `Operational-Best-Practices-for-FFIEC.yaml` |
+| US | `hipaa` | `Operational-Best-Practices-for-HIPAA-Security.yaml` |
+| US | `cisa` | `Operational-Best-Practices-for-CISA-Cyber-Essentials.yaml` |
+| US | `nerc-cip` | `Operational-Best-Practices-for-NERC-CIP.yaml` |
 
 Working copies under [`samples/`](../samples/).
 
@@ -37,8 +41,9 @@ either has no AWS region at all, or the national home region is a US-only
 case that's out of scope for the "national region alignment" study:
 
 - NBC-TRMG (Cambodia) — no AWS region in Cambodia
-- FFIEC, HIPAA-Security, FedRAMP, CISA-Cyber-Essentials, NERC-CIP — US/global
-- CMMC-2.0-Level-1/2, NIST-* — US federal, globally applicable
+- FedRAMP (all variants), CMMC-2.0-Level-1/2 — US federal, GovCloud regions
+  (not in ctrlcat snapshot)
+- NIST-* — globally applicable, no single home region
 
 ## Custom Conformance Packs
 

@@ -1,8 +1,8 @@
 # Findings — region-service validation of Conformance Packs
 
-**Data**: 24 AWS-published pairs (complete national × national-region
-coverage) + 4 custom pack pairs. Scored against ctrlcat snapshot
-**2026-12-29**.
+**Data**: 32 AWS-published pairs (complete national × national-region
+coverage, including US packs across two mature US regions) + 4 custom pack
+pairs. Scored against ctrlcat snapshot **2026-12-29**.
 
 See [`SUMMARY.md`](./SUMMARY.md) for per-jurisdiction tables and
 [`REFERENCES.md`](./REFERENCES.md) for pack sources.
@@ -13,10 +13,11 @@ See [`SUMMARY.md`](./SUMMARY.md) for per-jurisdiction tables and
 
 **Deployability is determined by region maturity, not by pack jurisdiction.**
 
-Across 28 pack/region combinations spanning 10 jurisdictions:
+Across 36 pack/region combinations spanning 11 jurisdictions:
 
-- **Primary national AWS region → 96–100% clean.** 14 pairs.
+- **Primary national AWS region → 97–100% clean.** 22 pairs.
 - **Secondary national AWS region (newer) → 32–76% clean.** 10 pairs.
+- **Second mature US region (us-west-1) → identical to us-east-1.** 4 pairs.
 - **Cross-border (pack designed for jurisdiction X deployed in jurisdiction Y) → 55–58% clean.**
 
 A pack's compliance framing (MAS, BNM, RBI, APRA, …) is not what drives
@@ -38,6 +39,7 @@ scored ≥96%:
 | UK | `eu-west-2` (London) | NCSC-CAF, NCSC-CloudSec-Principles | **98%** |
 | Germany | `eu-central-1` (Frankfurt) | Germany-C5 | **98%** |
 | Canada | `ca-central-1` (Montreal) | CCCS-Medium | **98%** |
+| US | `us-east-1` / `us-west-1` | FFIEC, HIPAA-Security, CISA-Cyber-Essentials, NERC-CIP | **97–99%** |
 
 The remaining 2–4% is `UNKNOWN` (rules outside the AWS Control Catalog with
 no scope info) or `LIKELY_DEPLOYABLE` via service inference — not actual
@@ -68,6 +70,25 @@ drop is sharp and consistent:
 the pack. The same ~30–40 point drop appears whether the pack is official or
 custom, big or small. CCCS-Medium is 98% in Montreal but 58% in Calgary —
 same pack, same rules.
+
+---
+
+## Mature-pair parity — us-east-1 vs. us-west-1
+
+To isolate whether two *mature* regions in the same jurisdiction diverge, all
+four US national packs were run against `us-east-1` and `us-west-1`:
+
+| Pack | us-east-1 | us-west-1 | Δ |
+|---|---:|---:|---:|
+| FFIEC | 99% | 99% | 0 |
+| HIPAA-Security | 97% | 97% | 0 |
+| CISA-Cyber-Essentials | 98% | 98% | 0 |
+| NERC-CIP | 98% | 98% | 0 |
+
+**Identical.** Not just close — bit-for-bit the same Deploy / Block /
+Unknown counts. Where both regions are mature, same-jurisdiction region
+choice is irrelevant. The secondary-region penalty seen elsewhere is a
+property of *newness*, not of being "the second region."
 
 ---
 

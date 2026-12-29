@@ -134,7 +134,7 @@ Both the analysis report and the modified pack include:
 
 ## Examples
 
-Checked-in runs across 28 pack/region pairings live under [`examples/`](./examples/) — complete national × national-region coverage:
+Checked-in runs across 36 pack/region pairings live under [`examples/`](./examples/) — complete national × national-region coverage across 11 jurisdictions:
 
 - [`examples/SUMMARY.md`](./examples/SUMMARY.md) — scoreboard of all 14 pairs
 - [`examples/FINDINGS.md`](./examples/FINDINGS.md) — write-up of what the data shows
