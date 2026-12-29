@@ -21,7 +21,7 @@ Credits: Data all comes from AWS public sources or services, plus some sibling s
 
 AWS publishes a couple of dozen Conformance Packs that map onto specific national or jurisdictional compliance frameworks [link]. There's a MAS pack for Singapore, a BNM pack for Malaysia, two RBI packs for India, an APRA pack and a pair of ACSC packs for Australia, an NZISM pair for New Zealand, Germany C5, UK NCSC, Spain CCN-ENS, Canada CCCS, four US ones (FFIEC, HIPAA, CISA, NERC-CIP), and so on.
 
-The logical relationship between any one of these packs and "the AWS region you'd deploy it in" is usually obvious - you'd put the Singapore pack in the Singapore region, the German pack in Frankfurt, the Canadian pack in Montreal. Why ? Because if you are using one of those regulation-aligned configuration packs that only apply in a given country, then that's where you'd deploy if there's a local AWS region. What's less obvious is whether that pairing actually works end-to-end. A pack is a hundred-plus Config rules, each rule points at an underlying AWS service, and AWS doesn't ship every service to every region on day one or enable every control in every region ever.
+The logical relationship between any one of these packs and "the AWS region you'd deploy it in" is usually obvious - you'd put the MAS pack in the Singapore region, the C5 pack in Frankfurt, the CCCS pack in Montreal. Why ? Because if you are using one of those regulation-aligned configuration packs that only apply in a given country, then that's where you'd deploy if there's a local AWS region. What's less obvious is whether that pairing actually works end-to-end. A pack is a hundred-plus Config rules, each rule points at an underlying AWS service, and AWS doesn't ship every service to every region on day one or enable every control in every region ever.
 
 The question I wanted to answer, in a slightly more general form than any individual customer ever asks it, is: given the logical pairing between a jurisdictional Conformance Pack and its AWS region, do they actually work together, and where they don't, why.
 
@@ -39,7 +39,7 @@ With those two layers the tool can score each rule in a pack as deployable, bloc
 
 ## What we measured
 
-I grabbed every AWS-published jurisdictional Conformance Pack available in the AWS GitHub repo [link]  - MAS, BNM, RBI, APRA, ACSC, NCSC, NZISM, Germany C5, Spain CCN-ENS, Canada CCCS, plus the four US ones (FFIEC, HIPAA, CISA, NERC-CIP). I paired each of them with their jurisdiction's home AWS region.  [graphic] Where a jurisdiction has more than one region (India, Australia, Canada) I ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), I ran all four against each US pack to get a complete picture.
+We grabbed every AWS-published jurisdictional Conformance Pack available in the [AWS GitHub repo (https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs)]  - MAS, BNM, RBI, APRA, ACSC, NCSC, NZISM, Germany C5, Spain CCN-ENS, Canada CCCS, plus the four US ones (FFIEC, HIPAA, CISA, NERC-CIP). We paired each of them with their jurisdiction's home AWS region.  [graphic] Where a jurisdiction has more than one region (India, Australia, Canada) we ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), we ran all four against each US pack to get a complete picture.
 
 Thirty-seven pairs in total. All of it scored against one point-in-time snapshot of the Control Catalog, dated 2026-12-29.
 
@@ -65,7 +65,7 @@ The summary scoreboard, grouped by what matters most. "Clean" is the share of ru
 
 [graphic]
 
-The full breakdowns per rule are in the repo [link]. What I want to pull out of this table are three observations.
+The full breakdowns per rule are in the repo [link]. What we want to pull out of this table are three observations.
 
 ## Three things that stood out
 
@@ -73,13 +73,13 @@ The first is the cleanest signal: **if your jurisdiction has an AWS default regi
 
 The second is the opposite signal, and the one the tool is actually useful for: **if the region is an AWS opt-in region (the typically newer ones that an account has to explicitly enable), the pack loses a big chunk of coverage regardless of which pack you throw at it**. Melbourne (`ap-southeast-4`, opt-in) drops the APRA pack by 22 points against Sydney. Hyderabad (`ap-south-2`, opt-in) drops both RBI packs by 31 points against Mumbai. Calgary (`ca-west-1`, opt-in) drops the CCCS pack by 40 points against Montreal. Auckland (`ap-southeast-6`, opt-in) bottoms out around 47% on NZISM Foundation, and the NZISM Extension - which is only a dozen rules to begin with - loses two-thirds of them. Spain doesn't have a default region at all (only `eu-south-2`, opt-in), and all three CCN-ENS levels sit in the low sixties. Malaysia is an interesting case. The native BNM-RMiT pack in `ap-southeast-5` (opt-in) comes in at 55% clean - the pack is well-targeted to the jurisdiction but the region hasn't commissioned enough services yet to fully execute it.
 
-The third observation, which I didn't expect going in, took a bit of effort to engineer. I wanted to isolate whether the drop is a property of being an opt-in region specifically, or a property of being a newer region generally. The US has the convenient feature of having four default regions - `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` - all old, all large, all full-service. So I ran the four US national packs against all four US regions, giving sixteen pack-region pairings. Every one of them came back **bit-identical**. Not close, not within a rounding error - literally the same `DEPLOYABLE`/`BLOCKED`/`UNKNOWN` counts for FFIEC in us-east-1 as in us-west-2, and so on for every other US pack. Four older default regions in the same jurisdiction see exactly the same rule set. So whatever the Melbourne/Hyderabad/Calgary/Auckland/Spain/Malaysia drop is, it's really about *newness* - and the opt-in/default distinction is a reasonable proxy for newness because every opt-in region is a newer region, but it's the newness (and service availability) that drives the Config-rule coverage gap, not the opt-in flag itself. The gap closes with time, as AWS adds services into the region.
+The third observation, which we didn't expect going in, took a bit of effort to engineer. We wanted to isolate whether the drop is a property of being an opt-in region specifically, or a property of being a newer region generally. The US has the convenient feature of having four default regions - `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` - all old, all large, all full-service. So we ran the four US national packs against all four US regions, giving sixteen pack-region pairings. Every one of them came back **bit-identical**. Not close, not within a rounding error - literally the same `DEPLOYABLE`/`BLOCKED`/`UNKNOWN` counts for FFIEC in us-east-1 as in us-west-2, and so on for every other US pack. Four older default regions in the same jurisdiction see exactly the same rule set. So whatever the Melbourne/Hyderabad/Calgary/Auckland/Spain/Malaysia drop is, it's really about *newness* - and the opt-in/default distinction is a reasonable proxy for newness because every opt-in region is a newer region, but it's the newness (and service availability) that drives the Config-rule coverage gap, not the opt-in flag itself. The gap closes with time, as AWS adds services into the region.
 
 ## Where the blocks come from
 
 If you look at which specific rules got blocked across all the newer-region runs, the same few service families keep appearing.
 
-The ones I saw most often across the 37 runs:
+The ones we saw most often across the 37 runs:
 
 - **IAM** rules - things like `IAM_USER_MFA_ENABLED`, `MFA_ENABLED_FOR_IAM_CONSOLE_ACCESS`, `ROOT_ACCOUNT_MFA_ENABLED`. This is a Control Catalog scoping convention rather than a service availability problem. IAM is global, but Config rules reporting IAM state are catalogued only in the home region. The verdict is technically right ("not available in this region") but it can be misleading if you don't know the convention.
 - **SageMaker** - the notebook isolation and KMS rules are catalogued only in regions where SageMaker has fully shipped.
@@ -106,7 +106,7 @@ The IAM "blocked" issue is worth flagging again for anyone running this on their
 
 A few possible directions.
 
-One is just more jurisdictions and more regions. I covered the English-speaking and European regulatory packs because that's what AWS publishes, but there's a very large second tier of customer-made and framework-owner-made packs out there that would be interesting to score. There's no shortage of regulators and regulations in the world.
+One is just more jurisdictions and more regions. We covered the English-speaking and European regulatory packs because that's what AWS publishes, but there's a very large second tier of customer-made and framework-owner-made packs out there that would be interesting to score. There's no shortage of regulators and regulations in the world.
 
 Another is tying this back into conformance pack *development or generation*. Not every regulator has an AWS-published Conformance Pack; a lot of jurisdictions don't. If you're building a pack from a framework's OSCAL catalog (or anything equivalent), it'd be useful to have region-awareness in the selection step itself rather than leaving the filtering to a validator after the fact. The validator approach gets you a deployable artifact either way, but you waste a lot of rule choices up front.
 
