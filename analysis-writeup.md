@@ -39,7 +39,7 @@ With those two layers the tool can score each rule in a pack as deployable, bloc
 
 ## What we measured
 
-I grabbed every AWS-published jurisdictional Conformance Pack available in the AWS GitHub repo [link]  - MAS, BNM, RBI, APRA, ACSC, NCSC, NZISM, Germany C5, Spain CCN-ENS, Canada CCCS, plus the four US ones (FFIEC, HIPAA, CISA, NERC-CIP). I paired each of them with their jurisdiction's home AWS region. Where a jurisdiction has more than one region (India, Australia, Canada) I ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), I ran all four against each US pack to get a complete picture.
+I grabbed every AWS-published jurisdictional Conformance Pack available in the AWS GitHub repo [link]  - MAS, BNM, RBI, APRA, ACSC, NCSC, NZISM, Germany C5, Spain CCN-ENS, Canada CCCS, plus the four US ones (FFIEC, HIPAA, CISA, NERC-CIP). I paired each of them with their jurisdiction's home AWS region.  [graphic] Where a jurisdiction has more than one region (India, Australia, Canada) I ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), I ran all four against each US pack to get a complete picture.
 
 Thirty-seven pairs in total. All of it scored against one point-in-time snapshot of the Control Catalog, dated 2026-12-29.
 
@@ -62,6 +62,8 @@ The summary scoreboard, grouped by what matters most. "Clean" is the share of ru
 | Spain | `eu-south-2` | CCN-ENS Low/Medium/High | 62-64% |
 | New Zealand | `ap-southeast-6` (Auckland) | NZISM Foundation, Extension | 33-47% |
 | Malaysia | `ap-southeast-5` | BNM-RMiT | 55% |
+
+[graphic]
 
 The full breakdowns per rule are in the repo [link]. What I want to pull out of this table are three observations.
 
@@ -92,7 +94,7 @@ So if you're designing a region-appropriate pack from scratch, these are the ser
 
 Some obvious ones.
 
-The Control Catalog snapshot is point-in-time. AWS adds controls and regions continuously; the numbers I quoted here are a December 2026 view. If you're using the tool to make a design decision, rerun it against the latest snapshot before you commit. (think implications)
+The Control Catalog snapshot used here is point-in-time. AWS adds controls and regions continuously; the numbers I quoted here are a December 2026 view. If you're using the tool to make a design decision, rerun it against the latest snapshot before you commit. (think implications)
 
 The Control Catalog covers about 1,300 of the ~1,700 Config managed rules. The rest fall through to the service-inference fallback, which gives "likely-deployable" or "likely-blocked" verdicts based on whether *any* control for the inferred service is in the region. That's a reasonable proxy but it's not the same as a direct catalog match. The JSON outputs tag every verdict with its source, so you can filter if you need to.
 
@@ -110,4 +112,6 @@ Another is tying this back into conformance pack *development or generation*. No
 
 The third is the more interesting policy question that sits behind all of this: how do customers choose between (a) deploying an aspirational framework pack and accepting silent dead weight, (b) filtering to only what works today and accepting a shrinking coverage report, or (c) picking a different region. For most jurisdictions the answer is "none of (a) (b) or (c), AWS will fill it in over the next year or two." But for customers who need sovereignty and compliance today, the tradeoff is real. Having a tool that shows you the delta clearly is a prerequisite to having that conversation at all.
 
-All the raw outputs are in the repo at https://github.com/badenh/regsvcvalconfpack/tree/main/examples. The CLI is `pip install -e .` away if you want to run your own conformance packs through it.
+All the raw outputs are in the repo at https://github.com/badenh/regsvcvalconfpack/tree/main/examples. The CLI is `pip install -e .` away if you want to run your own AWS Config Conformance Packs through it.
+
+CTA
