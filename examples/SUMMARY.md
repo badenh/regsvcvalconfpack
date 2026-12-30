@@ -1,7 +1,7 @@
 # Examples — per-pair scoreboard
 
-Forty pack/region runs. All scored against ctrlcat snapshot **2026-12-29**
-and awsconfpackrulelens-builder `rules.json`.
+Forty-four pack/region runs. All scored against ctrlcat snapshot
+**2026-12-29** and awsconfpackrulelens-builder `rules.json`.
 
 - Discussion: [`../analysis-writeup.md`](../analysis-writeup.md)
 - Sources: [`REFERENCES.md`](./REFERENCES.md)
@@ -36,6 +36,23 @@ Source: [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rules
 | Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | BNM-RMiT | `ap-southeast-5` (Kuala Lumpur) | 130 | 66 | 52 | 6 | 0 | 6 | **55%** |
+
+### Cambodia (KH) — no in-country AWS region
+
+NBC-TRMG is the only AWS-published national pack whose home country has no
+AWS region. Scored against three plausible "nearest region" deploy targets.
+
+| Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| NBC-TRMG | `ap-southeast-1` (Singapore, default) | 130 | 120 | 0 | 6 | 0 | 4 | **97%** |
+| NBC-TRMG | `ap-southeast-7` (Bangkok, opt-in) | 130 | 88 | 32 | 6 | 0 | 4 | **72%** |
+| NBC-TRMG | `ap-southeast-5` (Kuala Lumpur, opt-in) | 130 | 67 | 53 | 6 | 0 | 4 | **56%** |
+
+### South Korea (KR)
+
+| Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| KISMS (K-ISMS) | `ap-northeast-2` (Seoul) | 116 | 107 | 0 | 6 | 0 | 3 | **97%** |
 
 ### India (IN)
 

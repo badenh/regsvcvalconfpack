@@ -12,8 +12,9 @@ Credits: Data all comes from AWS public sources or services, plus some sibling s
 - [What a Conformance Pack actually is, and why region matters](#what-a-conformance-pack-actually-is-and-why-region-matters)
 - [What we measured](#what-we-measured)
 - [The results in one picture](#the-results-in-one-picture)
-- [Three things that jumped out](#three-things-that-jumped-out)
-- [Where the blocks come from](#where-the-blocks-come-from)
+- [Three things that jumped out](#three-things-that-stood-out)
+- [What if there's no region in your country](#what-if-theres-no-region-in-your-country)
+- [Where the blocks come from](#where-the-rule-blocks-come-from)
 - [Caveats](#caveats)
 - [Where this goes next](#where-this-goes-next)
 
@@ -39,13 +40,13 @@ With those two layers the `regsvcvalconfpack` tool can score each rule in a pack
 
 ## What we measured
 
-We grabbed every AWS-published jurisdictional Conformance Pack available in the [AWS GitHub repo](https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs) - MAS, BNM, RBI, APRA, ACSC, NCSC, NZISM, Germany C5, Spain CCN-ENS, Canada CCCS, plus the four US ones (FFIEC, HIPAA, CISA, NERC-CIP). We paired each of them with their jurisdiction's home AWS region.
+We grabbed every AWS-published jurisdictional Conformance Pack available in the [AWS GitHub repo](https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs) - MAS, BNM, RBI, APRA, ACSC, NCSC, NZISM, Germany C5, Spain CCN-ENS, Canada CCCS, Korea K-ISMS, Cambodia NBC-TRMG, plus the four US ones (FFIEC, HIPAA, CISA, NERC-CIP). We paired each of them with their jurisdiction's home AWS region.
 
 ![Jurisdictional packs × AWS regions tested](./graphics/map-pack-region-pairs.svg)
 
-Where a jurisdiction has more than one region (India, Australia, Canada) we ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), we ran all four against each US pack to get a complete picture.
+Where a jurisdiction has more than one region (India, Australia, Canada) we ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), we ran all four against each US pack to get a complete picture. For Cambodia, where there is no AWS region at all, we ran the NBC-TRMG pack against the three nearest regions a Cambodian customer might realistically use: Singapore, Bangkok and Kuala Lumpur.
 
-There were 37 pairs in total, all of it scored against one point-in-time snapshot of the Control Catalog, dated 2026-12-29.
+There were 41 pairs in total, all of it scored against one point-in-time snapshot of the Control Catalog, dated 2026-12-29.
 
 All the raw outputs are [in the repo](https://github.com/badenh/regsvcvalconfpack/tree/main/examples).
 
@@ -61,6 +62,7 @@ Below is a summary scoreboard, grouped by what matters most. "Clean" is the shar
 | UK | `eu-west-2` (London) | NCSC CAF, NCSC CloudSec | 98% |
 | Germany | `eu-central-1` (Frankfurt) | Germany C5 | 98% |
 | Canada | `ca-central-1` (Montreal) | CCCS Medium | 98% |
+| South Korea | `ap-northeast-2` (Seoul) | KISMS (K-ISMS) | 97% |
 | US | `us-east-1` (North Virginia), `us-east-2` (Ohio), `us-west-1` (Northern California), `us-west-2` (Oregon) | FFIEC, HIPAA, CISA, NERC-CIP | 97-99% |
 | India | `ap-south-2` (Hyderabad) | RBI Master Direction, RBI Basic | 67% |
 | Australia | `ap-southeast-4` (Melbourne) | APRA CPG-234 | 76% |
@@ -68,6 +70,7 @@ Below is a summary scoreboard, grouped by what matters most. "Clean" is the shar
 | Spain | `eu-south-2` (Zaragoza) | CCN-ENS Low/Medium/High | 62-64% |
 | New Zealand | `ap-southeast-6` (Auckland) | NZISM Foundation, Extension | 33-47% |
 | Malaysia | `ap-southeast-5` (Kuala Lumpur) | BNM-RMiT | 55% |
+| Cambodia (no in-country region) | `ap-southeast-1` / `ap-southeast-7` / `ap-southeast-5` | NBC-TRMG | 97% / 72% / 56% |
 
 ![% of pack rules deployable in the paired AWS region (non-US packs)](./graphics/scoreboard-nonus.svg)
 
@@ -85,11 +88,31 @@ The second is the opposite signal, and the one the tool is actually useful for: 
 
 The third observation, which we didn't expect going in, took a bit of effort to engineer. We wanted to isolate whether the drop is a property of being an opt-in region specifically, or a property of being a newer region generally. The US has the convenient feature of having four default regions - `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` - all old, all large, all close to full-service. So we ran the four US national packs against all four US regions, giving sixteen pack-region pairings. Every one of them came back **bit-identical**. Not close, not within a rounding error - literally the same `DEPLOYABLE`/`BLOCKED`/`UNKNOWN` counts for FFIEC in `us-east-1` as in `us-west-2`, and so on for every other US pack. Four older default regions in the same jurisdiction see exactly the same rule set. So whatever the Melbourne/Hyderabad/Calgary/Auckland/Spain/Malaysia drop is, it's really about *newness* - and the opt-in/default distinction is a reasonable proxy for newness because every opt-in region is a newer region, but it's the newness (and service availability) that drives the Config-rule coverage gap, not the opt-in flag itself. The gap closes with time, as AWS adds services into the region.
 
+## What if there's no region in your country
+
+NBC-TRMG, the National Bank of Cambodia's Technology Risk Management Guidelines pack, is the only AWS-published national conformance pack whose jurisdiction has no AWS region at all. That makes it a useful edge case for the "regulated, but no in-country region" scenario, which more jurisdictions than you'd think are actually in - most of ASEAN, most of Africa, Central and South America minus Brazil, most of Central Europe, and so on. The question in that case isn't "which region do you use" but "which of the nearest regions hurts least."
+
+We ran NBC-TRMG against three plausible candidates a Cambodian customer might realistically consider: Singapore (`ap-southeast-1`, default, the ASEAN financial hub), Bangkok (`ap-southeast-7`, opt-in, geographically closest), and Kuala Lumpur (`ap-southeast-5`, opt-in, also nearby).
+
+| Target | Status | NBC-TRMG % clean |
+|---|---|---:|
+| `ap-southeast-1` (Singapore) | default | **97%** |
+| `ap-southeast-7` (Bangkok) | opt-in | **72%** |
+| `ap-southeast-5` (Kuala Lumpur) | opt-in | **56%** |
+
+Singapore is in the usual 96-100% default-region band - the Config rules in the Cambodian pack are not substantially different in service coverage from any other Asia-Pacific jurisdictional pack, so a default region in the region just works. That's the pragmatic deploy target.
+
+What's more interesting is what happens if the customer picks an opt-in region on sovereignty, latency or data-location grounds instead. Bangkok and Kuala Lumpur are both opt-in, both have broadly similar control counts, and both are geographically closer to Cambodia than Singapore. But Bangkok scores 16 points higher than KL for the same pack - 72% vs 56%. So "pick the opt-in region closest to the regulator" does not give a consistent answer; the specific service rollout in each opt-in region matters, and the tool is the way to see which services are present where.
+
+For a jurisdiction with no in-country region, the operational trade-off is sharp. The nearest *default* region (97%) gets you compliance-visibility parity with jurisdictions that do have their own default region. The nearest *opt-in* region may be closer to home but will quietly drop 30-45 points of coverage. Which is the right answer isn't a technical question - it's a sovereignty and risk-tolerance question - but the technical picture is the one input the customer usually doesn't have.
+
+As a cross-check for the "default region + national pack = ~97%" pattern, we also ran the Korea K-ISMS pack against its home region `ap-northeast-2` (Seoul): 97% clean. Consistent with every other default-region pairing in this study.
+
 ## Where the rule blocks come from
 
 If you look at which specific Config rules got blocked across all the newer-region runs, the same few service families keep appearing.
 
-The ones we saw most often across the 37 runs:
+The ones we saw most often across the 41 runs:
 
 - **IAM** rules - things like `IAM_USER_MFA_ENABLED`, `MFA_ENABLED_FOR_IAM_CONSOLE_ACCESS`, `ROOT_ACCOUNT_MFA_ENABLED`. This is a Control Catalog scoping convention rather than a service availability problem. IAM is global, but Config rules reporting IAM state are cataloged only in the home region. The verdict is technically right ("not available in this region") but it can be misleading if you don't know the convention.
 - **SageMaker** - the notebook isolation and KMS rules are cataloged only in regions where SageMaker has fully shipped.

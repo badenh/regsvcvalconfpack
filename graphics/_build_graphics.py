@@ -131,6 +131,8 @@ PINS = [
     ( -82.9,40.4,  [],                                                                                 "US2", "green",  0,  0, "start"),
     (-122.0,37.4,  [],                                                                                 "US3", "green",  0,  0, "start"),
     (-122.7,45.5,  [],                                                                                 "US4", "green",  0,  0, "start"),
+    ( 100.5, 13.75,["TH — NBC-TRMG (KH)", "ap-southeast-7"],                                           "TH",  "amber",   8, 14, "start"),
+    ( 126.9, 37.5, ["KR — KISMS",          "ap-northeast-2"],                                          "KR",  "green",   8,  0, "start"),
 ]
 
 
@@ -214,6 +216,8 @@ SCOREBOARD_RAW = [
     ("NCSC-CloudSec-Principles",   "eu-west-2",       98),
     ("Germany-C5",                 "eu-central-1",    98),
     ("CCCS-Medium",                "ca-central-1",    98),
+    ("KISMS",                      "ap-northeast-2",  97),
+    ("NBC-TRMG",                   "ap-southeast-1",  97),
     ("CISA-Cyber-Essentials",      "us-east-1",       98),
     ("CISA-Cyber-Essentials",      "us-east-2",       98),
     ("CISA-Cyber-Essentials",      "us-west-1",       98),
@@ -230,12 +234,14 @@ SCOREBOARD_RAW = [
     ("HIPAA-Security",             "us-west-2",       97),
     ("ACSC-ISM-Part1",             "ap-southeast-2",  96),
     ("APRA-CPG-234",               "ap-southeast-4",  76),
+    ("NBC-TRMG",                   "ap-southeast-7",  72),
     ("RBI-MasterDirection",        "ap-south-2",      67),
     ("RBI-Basic-Cyber-Security",   "ap-south-2",      67),
     ("CCN-ENS-Low",                "eu-south-2",      64),
     ("CCN-ENS-Medium",             "eu-south-2",      62),
     ("CCN-ENS-High",               "eu-south-2",      62),
     ("CCCS-Medium",                "ca-west-1",       58),
+    ("NBC-TRMG",                   "ap-southeast-5",  56),
     ("BNM-RMiT",                   "ap-southeast-5",  55),
     ("NZISM-Foundation",           "ap-southeast-6",  47),
     ("NZISM-Extension",            "ap-southeast-6",  33),

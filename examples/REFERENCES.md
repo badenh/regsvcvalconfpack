@@ -6,13 +6,15 @@ All from [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rule
 
 ### National / jurisdictional packs covered
 
-Twenty-three packs across ten jurisdictions. Each pack was scored against
+Twenty-five packs across twelve jurisdictions. Each pack was scored against
 every AWS region local to that jurisdiction; for the US every pack was
 scored against all four US default regions (`us-east-1`, `us-east-2`,
 `us-west-1`, `us-west-2`).
 
 | Jurisdiction | Pack slug | Upstream file |
 |---|---|---|
+| Cambodia | `nbc-trmg` | `Operational-Best-Practices-for-NBC-TRMG.yaml` |
+| South Korea | `kisms` | `Operational-Best-Practices-for-KISMS-cpack.yaml` |
 | Singapore | `mas-trmg` | `Operational-Best-Practices-for-MAS-TRMG.yaml` |
 | Singapore | `mas-notice-655` | `Operational-Best-Practices-for-MAS-Notice-655.yaml` |
 | Singapore | `abs-ccigv2-material` | `Operational-Best-Practices-for-ABS-CCIGv2-Material.yaml` |
@@ -41,11 +43,9 @@ Working copies under [`samples/`](../samples/).
 
 ### Jurisdictional packs not yet covered
 
-The following AWS-published national packs are deferred — their jurisdiction
-either has no AWS region at all, or the national home region is a US-only
-case that's out of scope for the "national region alignment" study:
+The following AWS-published national packs are deferred — the home region is
+a US GovCloud or there is no single home region:
 
-- NBC-TRMG (Cambodia) — no AWS region in Cambodia
 - FedRAMP (all variants), CMMC-2.0-Level-1/2 — US federal, GovCloud regions
   (not in ctrlcat snapshot)
 - NIST-* — globally applicable, no single home region

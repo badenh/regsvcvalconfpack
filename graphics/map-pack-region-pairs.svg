@@ -97,6 +97,12 @@
 <circle class="pin pin-green" cx="269.7" cy="137.8" r="5" />
 <circle class="pin pin-green" cx="161.1" cy="146.1" r="5" />
 <circle class="pin pin-green" cx="159.2" cy="123.6" r="5" />
+<circle class="pin pin-amber" cx="779.2" cy="211.8" r="5" />
+<text class="label" x="787.2" y="225.8" text-anchor="start">TH — NBC-TRMG (KH)</text>
+<text class="label-light" x="787.2" y="236.8" text-anchor="start">ap-southeast-7</text>
+<circle class="pin pin-green" cx="852.5" cy="145.8" r="5" />
+<text class="label" x="860.5" y="145.8" text-anchor="start">KR — KISMS</text>
+<text class="label-light" x="860.5" y="156.8" text-anchor="start">ap-northeast-2</text>
 
 <g transform="translate(20,430)">
   <rect class="legend-box" x="0" y="0" width="200" height="56" rx="4" />
