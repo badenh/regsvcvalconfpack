@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 552" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Horizontal bar chart: percentage of rules deployable, per pack and region pairing.">
+<style>
+.ocean { fill: #e8eef4; }
+.land  { fill: #cfd6de; stroke: #a9b2bc; stroke-width: 0.5; }
+.grid  { fill: none; stroke: #c9d0d8; stroke-width: 0.3; stroke-dasharray: 2 3; }
+.frame { fill: none; stroke: #8995a3; stroke-width: 0.8; }
+.pin   { stroke: white; stroke-width: 1.2; }
+.pin-green  { fill: #2e8b57; }
+.pin-amber  { fill: #d68e2a; }
+.pin-red    { fill: #b23a3a; }
+.label { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10px; fill: #222; }
+.label-light { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10px; fill: #555; }
+.title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; fill: #111; font-weight: 600; }
+.axis  { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10px; fill: #444; }
+.bar-green { fill: #2e8b57; }
+.bar-amber { fill: #d68e2a; }
+.bar-red   { fill: #b23a3a; }
+.gridline  { stroke: #d6dce4; stroke-width: 0.6; }
+.legend-box { fill: white; stroke: #a9b2bc; stroke-width: 0.5; }
+</style>
+<rect fill="white" x="0" y="0" width="1200" height="552" />
+<text class="title" x="20" y="24">% of pack rules deployable in the paired AWS region (non-US packs)</text>
+<line class="gridline" x1="460.0" y1="42" x2="460.0" y2="512" />
+<text class="axis" x="460.0" y="526" text-anchor="middle">0%</text>
+<line class="gridline" x1="630.0" y1="42" x2="630.0" y2="512" />
+<text class="axis" x="630.0" y="526" text-anchor="middle">25%</text>
+<line class="gridline" x1="800.0" y1="42" x2="800.0" y2="512" />
+<text class="axis" x="800.0" y="526" text-anchor="middle">50%</text>
+<line class="gridline" x1="970.0" y1="42" x2="970.0" y2="512" />
+<text class="axis" x="970.0" y="526" text-anchor="middle">75%</text>
+<line class="gridline" x1="1140.0" y1="42" x2="1140.0" y2="512" />
+<text class="axis" x="1140.0" y="526" text-anchor="middle">100%</text>
+<text class="axis" x="450.0" y="59.0" text-anchor="end">ACSC-ISM-Part2 × ap-southeast-2 (Sydney, AU)</text>
+<rect class="bar-green" x="460" y="52.0" width="680.0" height="10" rx="2" />
+<text class="axis" x="1146.0" y="59.0">100%</text>
+<text class="axis" x="450.0" y="79.0" text-anchor="end">MAS-TRMG × ap-southeast-1 (Singapore, SG)</text>
+<rect class="bar-green" x="460" y="72.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="79.0">98%</text>
+<text class="axis" x="450.0" y="99.0" text-anchor="end">APRA-CPG-234 × ap-southeast-2 (Sydney, AU)</text>
+<rect class="bar-green" x="460" y="92.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="99.0">98%</text>
+<text class="axis" x="450.0" y="119.0" text-anchor="end">ACSC-Essential8 × ap-southeast-2 (Sydney, AU)</text>
+<rect class="bar-green" x="460" y="112.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="119.0">98%</text>
+<text class="axis" x="450.0" y="139.0" text-anchor="end">RBI-MasterDirection × ap-south-1 (Mumbai, IN)</text>
+<rect class="bar-green" x="460" y="132.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="139.0">98%</text>
+<text class="axis" x="450.0" y="159.0" text-anchor="end">RBI-Basic-Cyber-Security × ap-south-1 (Mumbai, IN)</text>
+<rect class="bar-green" x="460" y="152.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="159.0">98%</text>
+<text class="axis" x="450.0" y="179.0" text-anchor="end">NCSC-CAF × eu-west-2 (London, UK)</text>
+<rect class="bar-green" x="460" y="172.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="179.0">98%</text>
+<text class="axis" x="450.0" y="199.0" text-anchor="end">NCSC-CloudSec-Principles × eu-west-2 (London, UK)</text>
+<rect class="bar-green" x="460" y="192.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="199.0">98%</text>
+<text class="axis" x="450.0" y="219.0" text-anchor="end">Germany-C5 × eu-central-1 (Frankfurt, DE)</text>
+<rect class="bar-green" x="460" y="212.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="219.0">98%</text>
+<text class="axis" x="450.0" y="239.0" text-anchor="end">CCCS-Medium × ca-central-1 (Montreal, CA)</text>
+<rect class="bar-green" x="460" y="232.0" width="666.4" height="10" rx="2" />
+<text class="axis" x="1132.4" y="239.0">98%</text>
+<text class="axis" x="450.0" y="259.0" text-anchor="end">MAS-Notice-655 × ap-southeast-1 (Singapore, SG)</text>
+<rect class="bar-green" x="460" y="252.0" width="659.6" height="10" rx="2" />
+<text class="axis" x="1125.6" y="259.0">97%</text>
+<text class="axis" x="450.0" y="279.0" text-anchor="end">ABS-CCIGv2-Material × ap-southeast-1 (Singapore, SG)</text>
+<rect class="bar-green" x="460" y="272.0" width="659.6" height="10" rx="2" />
+<text class="axis" x="1125.6" y="279.0">97%</text>
+<text class="axis" x="450.0" y="299.0" text-anchor="end">ACSC-ISM-Part1 × ap-southeast-2 (Sydney, AU)</text>
+<rect class="bar-green" x="460" y="292.0" width="652.8" height="10" rx="2" />
+<text class="axis" x="1118.8" y="299.0">96%</text>
+<text class="axis" x="450.0" y="319.0" text-anchor="end">APRA-CPG-234 × ap-southeast-4 (Melbourne, AU)</text>
+<rect class="bar-amber" x="460" y="312.0" width="516.8" height="10" rx="2" />
+<text class="axis" x="982.8" y="319.0">76%</text>
+<text class="axis" x="450.0" y="339.0" text-anchor="end">RBI-MasterDirection × ap-south-2 (Hyderabad, IN)</text>
+<rect class="bar-amber" x="460" y="332.0" width="455.6" height="10" rx="2" />
+<text class="axis" x="921.6" y="339.0">67%</text>
+<text class="axis" x="450.0" y="359.0" text-anchor="end">RBI-Basic-Cyber-Security × ap-south-2 (Hyderabad, IN)</text>
+<rect class="bar-amber" x="460" y="352.0" width="455.6" height="10" rx="2" />
+<text class="axis" x="921.6" y="359.0">67%</text>
+<text class="axis" x="450.0" y="379.0" text-anchor="end">CCN-ENS-Low × eu-south-2 (Zaragoza, ES)</text>
+<rect class="bar-amber" x="460" y="372.0" width="435.2" height="10" rx="2" />
+<text class="axis" x="901.2" y="379.0">64%</text>
+<text class="axis" x="450.0" y="399.0" text-anchor="end">CCN-ENS-Medium × eu-south-2 (Zaragoza, ES)</text>
+<rect class="bar-amber" x="460" y="392.0" width="421.6" height="10" rx="2" />
+<text class="axis" x="887.6" y="399.0">62%</text>
+<text class="axis" x="450.0" y="419.0" text-anchor="end">CCN-ENS-High × eu-south-2 (Zaragoza, ES)</text>
+<rect class="bar-amber" x="460" y="412.0" width="421.6" height="10" rx="2" />
+<text class="axis" x="887.6" y="419.0">62%</text>
+<text class="axis" x="450.0" y="439.0" text-anchor="end">CCCS-Medium × ca-west-1 (Calgary, CA)</text>
+<rect class="bar-red" x="460" y="432.0" width="394.4" height="10" rx="2" />
+<text class="axis" x="860.4" y="439.0">58%</text>
+<text class="axis" x="450.0" y="459.0" text-anchor="end">BNM-RMiT × ap-southeast-5 (Kuala Lumpur, MY)</text>
+<rect class="bar-red" x="460" y="452.0" width="374.0" height="10" rx="2" />
+<text class="axis" x="840.0" y="459.0">55%</text>
+<text class="axis" x="450.0" y="479.0" text-anchor="end">NZISM-Foundation × ap-southeast-6 (Auckland, NZ)</text>
+<rect class="bar-red" x="460" y="472.0" width="319.6" height="10" rx="2" />
+<text class="axis" x="785.6" y="479.0">47%</text>
+<text class="axis" x="450.0" y="499.0" text-anchor="end">NZISM-Extension × ap-southeast-6 (Auckland, NZ)</text>
+<rect class="bar-red" x="460" y="492.0" width="224.4" height="10" rx="2" />
+<text class="axis" x="690.4" y="499.0">33%</text>
+<g transform="translate(900,524)">
+<rect class="bar-green" x="0"   y="0" width="12" height="12" rx="2" />
+<text class="axis" x="18" y="10">≥ 90% (default region)</text>
+<rect class="bar-amber" x="130" y="0" width="12" height="12" rx="2" />
+<text class="axis" x="148" y="10">60-89%</text>
+<rect class="bar-red"   x="215" y="0" width="12" height="12" rx="2" />
+<text class="axis" x="233" y="10">&lt; 60%</text>
+</g>
+</svg>

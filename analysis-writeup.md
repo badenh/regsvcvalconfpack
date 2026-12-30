@@ -19,19 +19,19 @@ Credits: Data all comes from AWS public sources or services, plus some sibling s
 
 ## Why this came up
 
-AWS publishes a couple of dozen Conformance Packs that map onto specific national or jurisdictional compliance frameworks [link]. There's a MAS pack for Singapore, a BNM pack for Malaysia, two RBI packs for India, an APRA pack and a pair of ACSC packs for Australia, an NZISM pair for New Zealand, Germany C5, UK NCSC, Spain CCN-ENS, Canada CCCS, four US ones (FFIEC, HIPAA, CISA, NERC-CIP), and so on.
+AWS publishes a couple of dozen [Conformance Packs](https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html) that map onto specific national or jurisdictional compliance frameworks. There's a MAS pack for Singapore, a BNM pack for Malaysia, two RBI packs for India, an APRA pack and a pair of ACSC packs for Australia, an NZISM pair for New Zealand, Germany C5, UK NCSC, Spain CCN-ENS, Canada CCCS, four US ones (FFIEC, HIPAA, CISA, NERC-CIP), and so on.
 
 The logical relationship between any one of these packs and "the AWS region you'd deploy it in" is usually obvious - you'd put the MAS pack in the Singapore region, the C5 pack in Frankfurt, the CCCS pack in Montreal. Why ? Because if you are using one of those regulation-aligned configuration packs that only apply in a given country, then that's where you'd deploy if there's a local AWS region. What's less obvious is whether that pairing actually works end-to-end. A pack is a hundred-plus Config rules, each rule points at an underlying AWS service, and AWS doesn't ship every service to every region on day one or enable every control in every region ever.
 
-The question I wanted to answer, in a slightly more general form than any individual customer ever asks it, is: given the logical pairing between a jurisdictional Conformance Pack and its AWS region, do they actually work together, and where they don't, why.
+The question we wanted to answer, in a slightly more general form than any individual customer ever asks it, is: given the logical pairing between a jurisdictional Conformance Pack and its AWS region, do they actually work together, and where they don't, why.
 
-I wrote a small tool `regsvcvalconfpack` [link] to score each rule in a pack as deployable, blocked, or something in between, pointed it at the collection of AWS-published jurisdictional packs in docs andon Github, and the following is what came out.
+We wrote a small tool [`regsvcvalconfpack`](https://github.com/badenh/regsvcvalconfpack) to score each rule in a pack as deployable, blocked, or something in between, pointed it at the collection of AWS-published jurisdictional packs in docs and on GitHub, and the following is what came out.
 
 ## What a Conformance Pack actually is, and why region matters
 
-An AWS Config Conformance Pack is a CloudFormation template whose resources are mostly `AWS::Config::ConfigRule` entries. Each rule names a `SourceIdentifier` that resolves to either an AWS-managed Config rule (something like `S3_BUCKET_PUBLIC_READ_PROHIBITED`) or a custom Lambda. The pack as a whole is what AWS pitches as "codified best practices for compliance framework X" - MAS, BNM, APRA, NIST, CIS, you can see the list [link].
+An AWS Config Conformance Pack is a CloudFormation template whose resources are mostly `AWS::Config::ConfigRule` entries. Each rule names a `SourceIdentifier` that resolves to either an AWS-managed Config rule (something like `S3_BUCKET_PUBLIC_READ_PROHIBITED`) or a custom Lambda. The pack as a whole is what AWS pitches as "codified best practices for compliance framework X" - MAS, BNM, APRA, NIST, CIS, and you can see [the full list in the aws-samples repo](https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs).
 
-The region part is where it gets interesting. AWS Config doesn't advertise a per-region managed-rule availability list in any convenient place. What AWS does publish, via the newer Control Catalog service [link], is a registry of controls - each with an ARN, an owner service, and a list of regions it's available in. A decent chunk of the Config managed rules show up in the Control Catalog as the `Implementation` of a control. So if you want to know whether a given Config managed rule can deploy in a given region, the Control Catalog is where you look.
+The region part is where it gets interesting. AWS Config doesn't advertise a per-region managed-rule availability list in any convenient place. What AWS does publish, via the newer [AWS Control Catalog](https://docs.aws.amazon.com/controlcatalog/latest/userguide/what-is-controlcatalog.html) service, is a registry of controls - each with an ARN, an owner service, and a list of regions it's available in. A decent chunk of the Config managed rules show up in the Control Catalog as the `Implementation` of a control. So if you want to know whether a given Config managed rule can deploy in a given region, the Control Catalog is where you look.
 
 The remainder - the Config managed rules that haven't made it into the Control Catalog - you can get a partial read on by looking at the rule's scope (what resource types it monitors) and asking whether the underlying service has any controls at all in the region. If the answer is "no controls for this service exist in this region," the service probably isn't there, and the rule won't work either. That's heuristic, not authoritative, but it's useful.
 
@@ -39,11 +39,15 @@ With those two layers the tool can score each rule in a pack as deployable, bloc
 
 ## What we measured
 
-We grabbed every AWS-published jurisdictional Conformance Pack available in the [AWS GitHub repo (https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs)]  - MAS, BNM, RBI, APRA, ACSC, NCSC, NZISM, Germany C5, Spain CCN-ENS, Canada CCCS, plus the four US ones (FFIEC, HIPAA, CISA, NERC-CIP). We paired each of them with their jurisdiction's home AWS region.  [graphic] Where a jurisdiction has more than one region (India, Australia, Canada) we ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), we ran all four against each US pack to get a complete picture.
+We grabbed every AWS-published jurisdictional Conformance Pack available in the [AWS GitHub repo](https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs) - MAS, BNM, RBI, APRA, ACSC, NCSC, NZISM, Germany C5, Spain CCN-ENS, Canada CCCS, plus the four US ones (FFIEC, HIPAA, CISA, NERC-CIP). We paired each of them with their jurisdiction's home AWS region.
+
+![Jurisdictional packs × AWS regions tested](./graphics/map-pack-region-pairs.svg)
+
+Where a jurisdiction has more than one region (India, Australia, Canada) we ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), we ran all four against each US pack to get a complete picture.
 
 Thirty-seven pairs in total. All of it scored against one point-in-time snapshot of the Control Catalog, dated 2026-12-29.
 
-## The results in one picture
+## The results in one table
 
 The summary scoreboard, grouped by what matters most. "Clean" is the share of rules that came out either `DEPLOYABLE` (catalog match in region) or `LIKELY_DEPLOYABLE` (service is in region per the fallback).
 
@@ -63,11 +67,15 @@ The summary scoreboard, grouped by what matters most. "Clean" is the share of ru
 | New Zealand | `ap-southeast-6` (Auckland) | NZISM Foundation, Extension | 33-47% |
 | Malaysia | `ap-southeast-5` | BNM-RMiT | 55% |
 
-[graphic]
+![% of pack rules deployable in the paired AWS region (non-US packs)](./graphics/scoreboard-nonus.svg)
 
-The full breakdowns per rule are in the repo [link]. What we want to pull out of this table are three observations.
+![% of pack rules deployable in the paired AWS region (US packs)](./graphics/scoreboard-us.svg)
+
+The full breakdowns per rule are in the repo at [`examples/`](https://github.com/badenh/regsvcvalconfpack/tree/main/examples). W
 
 ## Three things that stood out
+
+What we want to pull out of this results table are three main observations.
 
 The first is the cleanest signal: **if your jurisdiction has an AWS default region (the regions that are enabled automatically on a new account), the AWS-published pack for your jurisdiction basically just works**. Singapore, Mumbai, Sydney, London, Frankfurt, Montreal, both US regions - all in the 96-100% band. Whatever residual noise is left is in the 2-4% of rules that live outside the Control Catalog's coverage and that the `regsvcvalconfpack` fallback can't confidently place. That's not a problem; that's a data-source limitation we know about.
 
@@ -94,7 +102,7 @@ So if you're designing a region-appropriate pack from scratch, these are the ser
 
 Some obvious ones.
 
-The Control Catalog snapshot used here is point-in-time. AWS adds controls and regions continuously; the numbers I quoted here are a December 2026 view. If you're using the tool to make a design decision, rerun it against the latest snapshot before you commit. (think implications)
+The Control Catalog snapshot used here is point-in-time. AWS adds controls and regions continuously; the numbers quoted here are a December 2026 view. If you're using the tool to make a design decision, rerun it against the latest snapshot before you commit - a verdict that was `BLOCKED` in a given region last quarter may be `DEPLOYABLE` this one, and the direction of travel is almost always toward broader coverage rather than narrower.
 
 The Control Catalog covers about 1,300 of the ~1,700 Config managed rules. The rest fall through to the service-inference fallback, which gives "likely-deployable" or "likely-blocked" verdicts based on whether *any* control for the inferred service is in the region. That's a reasonable proxy but it's not the same as a direct catalog match. The JSON outputs tag every verdict with its source, so you can filter if you need to.
 
@@ -112,6 +120,6 @@ Another is tying this back into conformance pack *development or generation*. No
 
 The third is the more interesting policy question that sits behind all of this: how do customers choose between (a) deploying an aspirational framework pack and accepting silent dead weight, (b) filtering to only what works today and accepting a shrinking coverage report, or (c) picking a different region. For most jurisdictions the answer is "none of (a) (b) or (c), AWS will fill it in over the next year or two." But for customers who need sovereignty and compliance today, the tradeoff is real. Having a tool that shows you the delta clearly is a prerequisite to having that conversation at all.
 
-All the raw outputs are in the repo at https://github.com/badenh/regsvcvalconfpack/tree/main/examples. The CLI is `pip install -e .` away if you want to run your own AWS Config Conformance Packs through it.
+All the raw outputs are [in the repo](https://github.com/badenh/regsvcvalconfpack/tree/main/examples). The CLI is `pip install -e .` away if you want to run your own AWS Config Conformance Packs through it.
 
-Look me up if you want to chat about these kinds of things https://www.linkedin.com/in/badenhughes or get in touch via https://connect.badenhughes.com
+[Look me up](https://www.linkedin.com/in/badenhughes) if you want to chat about these kinds of things  or [get in touch](https://connect.badenhughes.com)
