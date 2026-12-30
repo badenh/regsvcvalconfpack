@@ -6,6 +6,11 @@ All from [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rule
 
 ### National / jurisdictional packs covered
 
+Twenty-three packs across ten jurisdictions. Each pack was scored against
+every AWS region local to that jurisdiction; for the US every pack was
+scored against all four US default regions (`us-east-1`, `us-east-2`,
+`us-west-1`, `us-west-2`).
+
 | Jurisdiction | Pack slug | Upstream file |
 |---|---|---|
 | Singapore | `mas-trmg` | `Operational-Best-Practices-for-MAS-TRMG.yaml` |
@@ -63,9 +68,12 @@ only.
 
 ## Data sources (region ↔ control availability + rule scope)
 
-| Dataset | Source | Role |
+| Dataset | Public face | Role |
 |---|---|---|
-| Snapshot `2026-12-29` | [`badenh/awsctrlcat`](https://github.com/badenh/awsctrlcat) (private) | Region ↔ control availability (`region_index.json`), controls w/ aliases (`controls.json`), service ↔ controls (`service_index.json`) |
-| `dist/rules.json` | [`badenh/awsconfpackrulelens-builder`](https://github.com/badenh/awsconfpackrulelens-builder) (private) | Fallback: rule `SourceIdentifier` → CFN scope → service namespace |
+| Snapshot `2026-12-29` | [awsctrlcatlens.com](https://awsctrlcatlens.com) | Region ↔ control availability (`region_index.json`), controls w/ aliases (`controls.json`), service ↔ controls (`service_index.json`) |
+| `rules.json` | [confpackrulebase.com](https://confpackrulebase.com) | Fallback: rule `SourceIdentifier` → CFN scope → service namespace |
 
-Public browseable UI: [awsctrlcatlens.com](https://awsctrlcatlens.com).
+Both datasets are packaged into a data-bundle Release on this repository
+(tag `data-<YYYY-MM-DD>`, plus a moving `data-latest`), so the tool can
+fetch them anonymously without needing access to the upstream pipelines.
+See the top-level [README](../README.md#data-sources) for details.

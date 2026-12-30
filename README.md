@@ -145,10 +145,11 @@ Requires `gh` authenticated with write access to the release repo.
 Forty checked-in pack/region runs live under [`examples/`](./examples/):
 
 - [`examples/SUMMARY.md`](./examples/SUMMARY.md) — scoreboard grouped by jurisdiction
-- [`examples/FINDINGS.md`](./examples/FINDINGS.md) — data-driven findings
 - [`examples/REFERENCES.md`](./examples/REFERENCES.md) — upstream pack sources
 - [`examples/aws/<pack>__<region>/`](./examples/aws/) — 36 AWS-published pack/region runs (analysis + modified pack)
 - [`examples/custom/<pack>__<region>/`](./examples/custom/) — 4 custom packs (analysis only; pack bodies live in their source repo)
+
+For the narrative discussion see [`analysis-writeup.md`](./analysis-writeup.md).
 
 **Headline**: in a jurisdiction's AWS default region(s), AWS-published national
 packs score **96–100%** clean. In opt-in / newer regions (`ap-southeast-4/5/6/7`,
@@ -232,6 +233,34 @@ The `--ctrlcat-snapshot` value may be either the `data/` directory (with
 - Service inference uses the first `ComplianceResourceTypes` entry; multi-service
   rules are judged by their primary resource.
 
+## Attribution
+
+This tool and its analyses would not exist without the data produced
+upstream.
+
+- **AWS Config Conformance Packs** used in `samples/` and `examples/aws/` are
+  reproduced from [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs),
+  Apache-2.0 licensed by Amazon Web Services. They are not modified in
+  `samples/`; the `modified.yaml` artefacts in `examples/aws/` are
+  CloudFormation-compatible transforms produced by this tool and carry a
+  provenance header pointing to the original.
+- **Region ↔ control availability** data comes from
+  [awsctrlcatlens.com](https://awsctrlcatlens.com) (built by `badenh/awsctrlcat`).
+- **Config managed-rule scope catalogue** comes from
+  [confpackrulebase.com](https://confpackrulebase.com) (built by
+  `badenh/awsconfpackrulelens-builder`).
+- **Custom Conformance Packs** referenced in `examples/custom/` are produced
+  by [`badenh/makeconfpack`](https://github.com/badenh/makeconfpack); only
+  the analysis outputs are checked in here (the pack bodies live in that
+  repository).
+- The code of this tool was drafted with assistance from
+  [Claude](https://claude.com); design choices, data interpretation and
+  writing are the author's.
+
 ## License
 
-MIT.
+MIT — see [`LICENSE`](./LICENSE).
+
+The MIT license applies to the regsvcvalconfpack source code, documentation,
+and the generated analyses under `examples/`. Upstream Conformance Pack
+content retained in `samples/` remains under its original Apache-2.0 license.

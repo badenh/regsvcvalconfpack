@@ -1,20 +1,25 @@
-# Cross-sample summary
+# Examples — per-pair scoreboard
 
-All runs use ctrlcat snapshot **2026-12-29** and awsconfpackrulelens-builder
-`rules.json`. See [`FINDINGS.md`](./FINDINGS.md) for analysis and
-[`REFERENCES.md`](./REFERENCES.md) for pack sources.
+Forty pack/region runs. All scored against ctrlcat snapshot **2026-12-29**
+and awsconfpackrulelens-builder `rules.json`.
 
-Verdict legend: `Deploy` = catalog match in region; `Block` = catalog match
-not in region; `Likely-D` / `Likely-B` = service-inference fallback;
-`Unknown` = no mapping available.
+- Discussion: [`../analysis-writeup.md`](../analysis-writeup.md)
+- Sources: [`REFERENCES.md`](./REFERENCES.md)
 
-`% clean` = `(Deploy + Likely-D) / Total`.
+Verdict legend:
 
-## AWS-published national packs — complete national-region coverage
+- `Deploy` — catalog match in region
+- `Block` — catalog match, not in region
+- `Likely-D` / `Likely-B` — service-inference fallback
+- `Unknown` — no mapping available
+- `% clean` = `(Deploy + Likely-D) / Total`
 
-Every national/jurisdictional AWS-published Conformance Pack is paired against
-its home AWS region. Where a jurisdiction has multiple home regions, each is
-included.
+## AWS-published national packs — complete national-region coverage (36 pairs)
+
+Grouped by jurisdiction. Where a jurisdiction has multiple AWS regions, each
+is included. The US is run against all four of its default regions
+(`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`) for every US pack — the
+four columns scored bit-identically for each pack.
 
 Source: [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs) (Apache-2.0).
 
@@ -30,7 +35,7 @@ Source: [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rules
 
 | Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BNM-RMiT | `ap-southeast-5` | 130 | 66 | 52 | 6 | 0 | 6 | **55%** |
+| BNM-RMiT | `ap-southeast-5` (Kuala Lumpur) | 130 | 66 | 52 | 6 | 0 | 6 | **55%** |
 
 ### India (IN)
 
@@ -69,9 +74,9 @@ Source: [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rules
 
 | Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| CCN-ENS-Low | `eu-south-2` | 113 | 71 | 39 | 1 | 0 | 2 | **64%** |
-| CCN-ENS-Medium | `eu-south-2` | 115 | 70 | 41 | 1 | 0 | 3 | **62%** |
-| CCN-ENS-High | `eu-south-2` | 117 | 71 | 41 | 1 | 0 | 4 | **62%** |
+| CCN-ENS-Low | `eu-south-2` (Zaragoza) | 113 | 71 | 39 | 1 | 0 | 2 | **64%** |
+| CCN-ENS-Medium | `eu-south-2` (Zaragoza) | 115 | 70 | 41 | 1 | 0 | 3 | **62%** |
+| CCN-ENS-High | `eu-south-2` (Zaragoza) | 117 | 71 | 41 | 1 | 0 | 4 | **62%** |
 
 ### Germany (DE)
 
@@ -88,34 +93,36 @@ Source: [`awslabs/aws-config-rules`](https://github.com/awslabs/aws-config-rules
 
 ### United States (US)
 
-Two mature US regions tested. Results are **identical** across the pair for
-every pack — full service parity between `us-east-1` and `us-west-1`.
+Four default regions, four national packs — sixteen runs — all **bit-identical**
+per pack. The table shows one row per pack with the counts that applied to
+every US default region tested.
+
+| Pack | Regions | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| FFIEC | `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` | 122 | 115 | 0 | 6 | 0 | 1 | **99%** |
+| HIPAA-Security | `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` | 130 | 120 | 0 | 6 | 0 | 4 | **97%** |
+| CISA-Cyber-Essentials | `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` | 130 | 123 | 0 | 4 | 0 | 3 | **98%** |
+| NERC-CIP | `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` | 62 | 60 | 0 | 1 | 0 | 1 | **98%** |
+
+### Cross-jurisdiction (not included in the writeup)
+
+Kept for reference. A Singapore pack deployed into the Malaysian region loses
+the same 52 rules that the native Malaysian pack loses — the gap is a
+property of the target region, not the pack.
 
 | Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| FFIEC | `us-east-1` | 122 | 115 | 0 | 6 | 0 | 1 | **99%** |
-| FFIEC | `us-west-1` | 122 | 115 | 0 | 6 | 0 | 1 | **99%** |
-| HIPAA-Security | `us-east-1` | 130 | 120 | 0 | 6 | 0 | 4 | **97%** |
-| HIPAA-Security | `us-west-1` | 130 | 120 | 0 | 6 | 0 | 4 | **97%** |
-| CISA-Cyber-Essentials | `us-east-1` | 130 | 123 | 0 | 4 | 0 | 3 | **98%** |
-| CISA-Cyber-Essentials | `us-west-1` | 130 | 123 | 0 | 4 | 0 | 3 | **98%** |
-| NERC-CIP | `us-east-1` | 62 | 60 | 0 | 1 | 0 | 1 | **98%** |
-| NERC-CIP | `us-west-1` | 62 | 60 | 0 | 1 | 0 | 1 | **98%** |
+| MAS-TRMG | `ap-southeast-5` (Kuala Lumpur) | 130 | 71 | 52 | 5 | 0 | 2 | **58%** |
 
-### Cross-border study (Singapore pack in Malaysian region)
+## Custom packs (4 pairs)
+
+Generated by [`badenh/makeconfpack`](https://github.com/badenh/makeconfpack)
+(private). Analysis checked in under [`custom/`](./custom/); pack bodies
+remain in the source repo.
 
 | Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| MAS-TRMG | `ap-southeast-5` (Malaysia) | 130 | 71 | 52 | 5 | 0 | 2 | **58%** |
-
-## Custom packs
-
-Source: [`badenh/makeconfpack`](https://github.com/badenh/makeconfpack)
-(private). Analysis only; pack bodies in source repo.
-
-| Pack | Region | Total | Deploy | Block | Likely-D | Likely-B | Unknown | % clean |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| my-ncsb (NACSA NCSB v1.4) | `ap-southeast-5` (Malaysia) | 226 | 59 | 147 | 14 | 0 | 6 | **32%** |
+| my-ncsb (NACSA NCSB v1.4) | `ap-southeast-5` (Kuala Lumpur) | 226 | 59 | 147 | 14 | 0 | 6 | **32%** |
 | aescsf (AU Energy Sector CSF) | `ap-southeast-2` (Sydney) | 383 | 337 | 14 | 18 | 0 | 14 | **93%** |
 | aescsf (AU Energy Sector CSF) | `ap-southeast-4` (Melbourne) | 383 | 200 | 151 | 18 | 0 | 14 | **57%** |
 | th-cscs (TH CSCS) | `ap-southeast-7` (Bangkok) | 293 | 95 | 173 | 15 | 0 | 10 | **38%** |
