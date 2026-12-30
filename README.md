@@ -9,29 +9,9 @@ can actually be deployed in that region, then produce:
 2. A **modified Conformance Pack** with blocked rules disabled in-place (CFN
    remains valid; blocked resources carry a `Condition` that evaluates false).
 
-Motivating use case: can a *Malaysia TRMG* Conformance Pack actually be
-deployed in `ap-southeast-5` (Malaysia)? Does a *MAS TRMG* pack deploy as-is
-in Singapore (`ap-southeast-1`) vs. Malaysia?
-
----
-
-## Data sources (not duplicated here)
-
-This tool consumes data produced by sibling projects. It does not re-derive or
-embed their datasets.
-
-| Data | Source | Files consumed |
-|---|---|---|
-| Region ↔ control availability | [badenh/awsctrlcat](https://github.com/badenh/awsctrlcat) — updated daily | `data/latest.json` → `data/snapshots/<date>/{region_index,controls,region_metadata,service_index,manifest}.json` |
-| Config managed-rule catalogue (fallback) | [badenh/awsconfpackrulelens-builder](https://github.com/badenh/awsconfpackrulelens-builder) | `dist/rules.json` (`scope_example` → CFN service namespace) |
-| AWS-managed Conformance Pack catalogue (optional) | [badenh/awsconfpackrulelens-builder](https://github.com/badenh/awsconfpackrulelens-builder) | `dist/managed_packs.json` |
-
-[awsctrlcatlens.com](https://awsctrlcatlens.com) is the browseable site for
-the ctrlcat snapshots.
-
-By default these are fetched from GitHub raw and cached under
-`~/.cache/regsvcvalconfpack/`. Override with `REGSVCVALCONFPACK_CACHE`, or point
-at local clones with `--ctrlcat-snapshot` / `--builder-rules`.
+For the "why this matters" write-up — with the full cross-jurisdiction
+scoreboard, the default- vs. opt-in region cliff, and the US four-region
+parity finding — see [`analysis-writeup.md`](./analysis-writeup.md).
 
 ---
 
@@ -50,40 +30,47 @@ Python 3.10+. Dependencies: `PyYAML`, `requests`.
 ```bash
 regsvcvalconfpack \
   --input samples/Operational-Best-Practices-for-MAS-TRMG.yaml \
-  --target ap-southeast-5 \
-  --analysis out/mas-trmg-vs-malaysia.md \
-  --output   out/mas-trmg-vs-malaysia.modified.yaml
+  --target ap-southeast-1 \
+  --analysis out/analysis.md \
+  --output   out/modified.yaml
 ```
 
 `--input` may be a local path or an `https://` URL.
 
-### All flags
+By default the tool fetches a snapshot bundle from this repository's GitHub
+Releases (tag `data-latest`), caches it under `~/.cache/regsvcvalconfpack/`,
+and uses it to score the pack. No credentials needed for a public repository.
 
-| Flag | Required | Purpose |
-|---|---|---|
-| `--input` | yes | Conformance Pack path or URL (YAML/JSON) |
-| `--target` | yes | AWS region code (e.g. `ap-southeast-5`) |
-| `--analysis` | yes | Output path for the analysis report |
-| `--analysis-format` | no | `md` \| `json` \| `both` (default: `both` → writes `<analysis>` and `<analysis>.json`) |
-| `--output` | yes | Output path for the modified Conformance Pack |
-| `--mutation-mode` | no | `condition` (default; CFN-valid) or `comment` (strips to YAML comments) |
-| `--ctrlcat-snapshot` | no | Local awsctrlcat path (or `data/` root). Default: fetch latest from GitHub. |
-| `--builder-rules` | no | Local awsconfpackrulelens-builder path (or `rules.json`). Default: fetch from GitHub. |
-| `--no-fallback` | no | Disable the service-inference fallback for rules outside the Control Catalog. |
+### Flags
+
+| Flag | Purpose |
+|---|---|
+| `--input` | Conformance Pack path or URL (YAML/JSON). Required. |
+| `--target` | AWS region code, e.g. `ap-southeast-5`. Required. |
+| `--analysis` | Output path for the analysis report. Required. |
+| `--output` | Output path for the modified Conformance Pack. Required. |
+| `--analysis-format` | `md` \| `json` \| `both` (default: `both`). |
+| `--mutation-mode` | `condition` (default; CFN-valid) or `comment` (strips to YAML comments). |
+| `--snapshot-tag` | GitHub Release tag to fetch (default: `data-latest`). Pin with e.g. `data-2026-12-29`. |
+| `--release-repo` | Repo hosting the bundle releases (default: `badenh/regsvcvalconfpack`). |
+| `--bundle` | Local `.tar.gz` or extracted `data-bundle-*` dir. Bypasses remote fetch. |
+| `--ctrlcat-snapshot` | Advanced: direct path to a raw awsctrlcat snapshot dir. Requires `--builder-rules`. |
+| `--builder-rules` | Advanced: direct path to a `rules.json` or awsconfpackrulelens-builder clone. |
+| `--no-fallback` | Disable service-inference fallback for rules outside the Control Catalog. |
 
 ### Example output
 
 ```
-Analyzed 130 rules against ap-southeast-5 (ctrlcat 2026-12-09):
-71 deployable, 52 blocked, 5 likely-deployable, 0 likely-blocked, 2 unknown, 0 custom.
+Analyzed 130 rules against ap-southeast-1 (ctrlcat 2026-12-29):
+123 deployable, 0 blocked, 5 likely-deployable, 0 likely-blocked, 2 unknown, 0 custom.
 ```
 
 ---
 
 ## How verdicts are reached
 
-Every rule gets one verdict. Reports include the **source** so you can treat
-hard-catalog hits differently from heuristics.
+Every rule gets one verdict. Reports tag the verdict's **source** so you can
+treat hard-catalog hits differently from heuristics.
 
 | Verdict | Meaning | Source |
 |---|---|---|
@@ -120,45 +107,63 @@ SHA-256, ctrlcat snapshot date, sealed-at, full CLI args). Diff-friendly.
 
 ---
 
-## Provenance: what gets recorded
+## Data sources
 
-Both the analysis report and the modified pack include:
+This tool does not duplicate upstream data. It consumes periodic snapshot
+bundles that package these sources:
 
-- `tool` + `tool_version`
-- `run_at_utc`
-- `input` (path or URL) + `input_sha256`
-- `target_region`
-- `ctrlcat_snapshot_date` + `ctrlcat_sealed_at` + `ctrlcat_source`
-- `mutation_mode`
-- Full `cli_args`
+| Data | Source | Role |
+|---|---|---|
+| Region ↔ control availability | [awsctrlcatlens.com](https://awsctrlcatlens.com) (built by `badenh/awsctrlcat`) | `region_index.json`, `controls.json`, `service_index.json`, `region_metadata.json`, `manifest.json` |
+| Config managed-rule catalogue (service-inference fallback) | [confpackrulebase.com](https://confpackrulebase.com) (built by `badenh/awsconfpackrulelens-builder`) | `rules.json` — rule `SourceIdentifier` → CFN scope → service namespace |
+
+The upstream builder repositories are private. To decouple the public tool
+from private pipelines, a maintainer periodically bundles the required JSONs
+into a tarball and publishes it as a GitHub Release asset on this repository
+(tag `data-<YYYY-MM-DD>`, plus a moving `data-latest`). Anyone can then
+anonymously fetch and use the bundle.
+
+Each bundle includes a `provenance.json` with source commit SHAs and build
+time, so a given analysis can be re-run identically against a specific
+snapshot.
+
+### Publishing a new bundle (maintainer-only)
+
+```bash
+scripts/publish-data-bundle.sh \
+  --ctrlcat /path/to/awsctrlcat \
+  --builder /path/to/awsconfpackrulelens-builder \
+  --also-latest
+```
+
+Requires `gh` authenticated with write access to the release repo.
+
+---
 
 ## Examples
 
-Checked-in runs across 36 pack/region pairings live under [`examples/`](./examples/) — complete national × national-region coverage across 11 jurisdictions:
+Forty checked-in pack/region runs live under [`examples/`](./examples/):
 
-- [`examples/SUMMARY.md`](./examples/SUMMARY.md) — scoreboard of all 14 pairs
-- [`examples/FINDINGS.md`](./examples/FINDINGS.md) — write-up of what the data shows
-- [`examples/REFERENCES.md`](./examples/REFERENCES.md) — source URLs for each pack
-- [`examples/aws/<pack>__<region>/`](./examples/aws/) — AWS-published packs (analysis + modified pack)
-- [`examples/custom/<pack>__<region>/`](./examples/custom/) — custom packs from [`badenh/makeconfpack`](https://github.com/badenh/makeconfpack) (analysis only; pack bodies live in the source repo)
+- [`examples/SUMMARY.md`](./examples/SUMMARY.md) — scoreboard grouped by jurisdiction
+- [`examples/FINDINGS.md`](./examples/FINDINGS.md) — data-driven findings
+- [`examples/REFERENCES.md`](./examples/REFERENCES.md) — upstream pack sources
+- [`examples/aws/<pack>__<region>/`](./examples/aws/) — 36 AWS-published pack/region runs (analysis + modified pack)
+- [`examples/custom/<pack>__<region>/`](./examples/custom/) — 4 custom packs (analysis only; pack bodies live in their source repo)
 
-Headline: primary national regions score 96–100% clean; secondary/newer regions
-(`ap-southeast-5/6/7`, `ap-south-2`, `ap-southeast-4`, `ca-west-1`, `eu-south-2`)
-drop to 32–76% regardless of pack jurisdiction. The gap is a region-service
-property, not a pack-choice property.
+**Headline**: in a jurisdiction's AWS default region(s), AWS-published national
+packs score **96–100%** clean. In opt-in / newer regions (`ap-southeast-4/5/6/7`,
+`ap-south-2`, `ca-west-1`, `eu-south-2`), coverage drops to **32–76%**
+regardless of pack. The four US default regions (`us-east-1/2`, `us-west-1/2`)
+score **identically** — bit-for-bit — confirming the gap is a *newness*
+property of the region, not a *secondariness* property.
+
+See [`analysis-writeup.md`](./analysis-writeup.md) for the full discussion.
 
 ## Samples
 
-See `samples/README.md`. Primary pairings:
-
-| Pack | Target region |
-|---|---|
-| MAS-TRMG                      | `ap-southeast-1` (Singapore) |
-| MAS-TRMG                      | `ap-southeast-5` (Malaysia — likely mismatches) |
-| BNM-RMiT                      | `ap-southeast-5` (Malaysia) |
-| ABS-CCIGv2-Material           | `ap-southeast-1` (Singapore) |
-| ACSC-Essential8               | `ap-southeast-2` (Sydney) |
-| CIS / NIST-800-53-rev-5       | any region (global packs) |
+Working copies of the AWS-published packs used in the examples are under
+[`samples/`](./samples/). See `samples/README.md` for jurisdiction/region
+pairings.
 
 ---
 
@@ -174,14 +179,36 @@ pip install pytest
 pytest -q
 ```
 
-### Point at local sibling clones (offline / pinned data)
+### Run with a specific pinned bundle
 
 ```bash
 regsvcvalconfpack \
   --input samples/Operational-Best-Practices-for-MAS-TRMG.yaml \
-  --target ap-southeast-5 \
+  --target ap-southeast-1 \
   --analysis out/analysis.md \
-  --output out/modified.yaml \
+  --output   out/modified.yaml \
+  --snapshot-tag data-2026-12-29
+```
+
+### Run with a local bundle (offline)
+
+```bash
+regsvcvalconfpack \
+  --input samples/Operational-Best-Practices-for-MAS-TRMG.yaml \
+  --target ap-southeast-1 \
+  --analysis out/analysis.md \
+  --output   out/modified.yaml \
+  --bundle /path/to/data-bundle-2026-12-29.tar.gz
+```
+
+### Run against raw upstream clones (maintainer path)
+
+```bash
+regsvcvalconfpack \
+  --input samples/Operational-Best-Practices-for-MAS-TRMG.yaml \
+  --target ap-southeast-1 \
+  --analysis out/analysis.md \
+  --output   out/modified.yaml \
   --ctrlcat-snapshot /path/to/awsctrlcat/data \
   --builder-rules    /path/to/awsconfpackrulelens-builder
 ```
@@ -191,18 +218,19 @@ The `--ctrlcat-snapshot` value may be either the `data/` directory (with
 
 ### Cache behaviour
 
-- Remote fetches are cached in `~/.cache/regsvcvalconfpack/` for 24 hours
-  (override via `REGSVCVALCONFPACK_CACHE`).
+- Fetched release bundles are cached under
+  `~/.cache/regsvcvalconfpack/bundles/<tag>/`.
+- Override the cache root with the `REGSVCVALCONFPACK_CACHE` env var.
 - To force a refresh, delete the cache directory.
 
 ### Known limitations
 
-- The AWS Control Catalog covers ~1300 Config managed rules; some Config
-  managed rules fall outside it and will fall through to service-inference or
-  `UNKNOWN`. See per-rule `verdict_source` in the JSON report.
+- The AWS Control Catalog covers ~1,300 of the ~1,700 Config managed rules;
+  rules outside the catalogue fall through to service-inference or `UNKNOWN`.
+  See per-rule `verdict_source` in the JSON output.
 - Custom rules (`Owner != AWS`) are not inspected; always `CUSTOM`.
 - Service inference uses the first `ComplianceResourceTypes` entry; multi-service
-  rules will be judged by their primary resource.
+  rules are judged by their primary resource.
 
 ## License
 
