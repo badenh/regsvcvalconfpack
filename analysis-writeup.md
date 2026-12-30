@@ -71,7 +71,7 @@ The summary scoreboard, grouped by what matters most. "Clean" is the share of ru
 
 ![% of pack rules deployable in the paired AWS region (US packs)](./graphics/scoreboard-us.svg)
 
-The full breakdowns per rule are in the repo at [`examples/`](https://github.com/badenh/regsvcvalconfpack/tree/main/examples). W
+The full breakdowns per rule are in the repo at [`examples/`](https://github.com/badenh/regsvcvalconfpack/tree/main/examples).
 
 ## Three things that stood out
 
