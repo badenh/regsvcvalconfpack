@@ -143,5 +143,12 @@ Another is tying this back into conformance pack *development or generation*. No
 
 The third is the more interesting policy question that sits behind all of this: *how do customers choose* between (a) deploying an aspirational framework pack and accepting silent dead weight, (b) filtering to only what works today and accepting a shrinking coverage report, or (c) picking a different region. For most jurisdictions the answer is "none of (a) (b) or (c), we think AWS will fill it in over the next year or two." But for customers who need sovereignty and compliance today, the tradeoff is real. Having a tool that shows you the delta clearly is a prerequisite to having that conversation at all.
 
+## Conclusion
+
+Don't take this as a criticism of AWS Config Managed Conformance Packs or how they are created. As far as we are aware, Conformance Packs are produced by jurisdiction-focused AWS solution architects as a response to customer demand.
+
+The core of this write up is the interplay between Config rules and region-control enablement which is complex when you are looking across and between regions and services, again motivated by what customers need to be implemented to deliver against digital or data sovereignty requirements, or thinking through the security, compliance and operational implications in a multi-jurisdiction and multi-region context.
 
 [Look me up](https://www.linkedin.com/in/badenhughes) if you want to chat about these kinds of things  or [get in touch](https://connect.badenhughes.com)
+
+Copyright © 2026 Baden Hughes

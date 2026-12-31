@@ -142,12 +142,11 @@ Requires `gh` authenticated with write access to the release repo.
 
 ## Examples
 
-Forty checked-in pack/region runs live under [`examples/`](./examples/):
+Forty-four checked-in pack/region runs live under [`examples/`](./examples/):
 
 - [`examples/SUMMARY.md`](./examples/SUMMARY.md) — scoreboard grouped by jurisdiction
 - [`examples/REFERENCES.md`](./examples/REFERENCES.md) — upstream pack sources
-- [`examples/aws/<pack>__<region>/`](./examples/aws/) — 36 AWS-published pack/region runs (analysis + modified pack)
-- [`examples/custom/<pack>__<region>/`](./examples/custom/) — 4 custom packs (analysis only; pack bodies live in their source repo)
+- [`examples/aws/<pack>__<region>/`](./examples/aws/) — 44 AWS-published pack/region runs (analysis + modified pack)
 
 For the narrative discussion see [`analysis-writeup.md`](./analysis-writeup.md).
 
@@ -249,10 +248,6 @@ upstream.
 - **Config managed-rule scope catalogue** comes from
   [confpackrulebase.com](https://confpackrulebase.com) (built by
   `badenh/awsconfpackrulelens-builder`).
-- **Custom Conformance Packs** referenced in `examples/custom/` are produced
-  by [`badenh/makeconfpack`](https://github.com/badenh/makeconfpack); only
-  the analysis outputs are checked in here (the pack bodies live in that
-  repository).
 - The code of this tool was drafted with assistance from
   [Claude](https://claude.com); design choices, data interpretation and
   writing are the author's.
