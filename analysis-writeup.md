@@ -1,4 +1,4 @@
-# Can you actually deploy that AWS Config Conformance Pack where you want it ? If you deploy it, how much of it will work ?
+# Can you actually deploy that AWS Config Conformance Pack where you want it ? If you deploy it, how much will work ?
 
 Author: [Baden Hughes](https://www.linkedin.com/in/badenhughes)
 
@@ -32,11 +32,11 @@ We wrote a small Python CLI tool [`regsvcvalconfpack`](https://github.com/badenh
 
 An AWS Config Conformance Pack is just a CloudFormation template whose resources are mostly `AWS::Config::ConfigRule` entries. Each rule names a `SourceIdentifier` that resolves to either an AWS-managed Config rule (something like `S3_BUCKET_PUBLIC_READ_PROHIBITED`) or a custom Lambda. The pack as a whole is what AWS pitches as "codified best practices for compliance framework X" - MAS, BNM, APRA, NIST, CIS, and you can see [the full list in the aws-samples repo](https://github.com/awslabs/aws-config-rules/tree/master/aws-config-conformance-packs).
 
-The region part is where it gets interesting. AWS Config doesn't advertise a per-region managed-rule availability list in any convenient place. What AWS does publish, via the newer [AWS Control Catalog](https://docs.aws.amazon.com/controlcatalog/latest/userguide/what-is-controlcatalog.html) service, is a registry of controls - each with an ARN, an owner service, and a list of regions it's available in. A decent chunk of the Config managed rules show up in the Control Catalog as the `Implementation` of a control. So if you want to know whether a given Config managed rule can deploy in a given region, the Control Catalog is where you look for the consolidated answer if you don't want to hunt down every single piece of AWS service documentation and find the region wrinkles.
+The region part is where it gets interesting. AWS Config doesn't advertise a per-region managed-rule availability list in any convenient place. What AWS does publish, via the [AWS Control Catalog](https://docs.aws.amazon.com/controlcatalog/latest/userguide/what-is-controlcatalog.html) service, is a registry of controls - each with an ARN, an owner service, and a list of regions it's available in. A decent chunk of the Config managed rules show up in the Control Catalog as the `Implementation` of a control. So if you want to know whether a given Config managed rule can deploy in a given region, the Control Catalog is where you look for the consolidated answer if you don't want to hunt down every single piece of AWS service documentation and find the per-rule per-region wrinkles.
 
-There are some Config managed rules that haven't made it into the Control Catalog - but you can get a partial read on by looking at the rule's scope (what resource types it monitors) and asking whether the underlying service has any controls at all in the region. If the answer is "no controls for this service exist in this region," the service probably isn't there, and the rule won't work either. That's heuristic, not authoritative, but it's useful and accurate most of the time.
+There are some Config managed rules that haven't made it into the Control Catalog - but you can get a partial read on them by looking at the rule's scope (what resource types it monitors) and asking whether the underlying service has any controls at all in the region. If the answer is "no controls for this service exist in this region," the service probably isn't there, and the rule won't work either. That's heuristic, not authoritative, but it's useful and accurate most of the time.
 
-With those two layers the `regsvcvalconfpack` tool can score each rule in a pack as deployable, blocked, likely-deployable, likely-blocked, or unknown. And then write out a modified pack with the blocked ones wrapped in a CloudFormation condition that evaluates to false, so you can deploy the pack and only the supported rules are evaluated continuously.
+With those two layers the `regsvcvalconfpack` tool can score each rule in a pack as deployable, blocked, likely-deployable, likely-blocked, or unknown. And then it writes out a modified pack with the blocked ones wrapped in a CloudFormation condition that evaluates to false, so you can deploy the pack and only the supported rules are evaluated continuously. There's a bonus dimension to this given the [constraints on the number of Conformance Packs and rules in each](https://docs.aws.amazon.com/config/latest/developerguide/configlimits.html) - there's no point wasting limited quotas on rules that never fire.
 
 ## What we measured
 
@@ -44,17 +44,15 @@ We grabbed every AWS-published jurisdictional Conformance Pack available in the 
 
 ![Jurisdictional packs × AWS regions tested](./graphics/map-pack-region-pairs.svg)
 
-Where a jurisdiction has more than one region (India, Australia, Canada) we ran both. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), we ran all four against each US pack to get a complete picture. For Cambodia, where there is no AWS region at all, we ran the NBC-TRMG pack against the three nearest regions a Cambodian customer might realistically use: Singapore, Bangkok and Kuala Lumpur.
+Where a jurisdiction has more than one region (India, Australia, Canada) we ran tests in all regions within that jurisdiction. For the US, where there are four default regions (`us-east-1`, `us-east-2`, `us-west-1`, `us-west-2`), we ran each US pack against all four to get a complete picture. For Cambodia, where there is no AWS region at all, we ran the NBC-TRMG pack against the three nearest regions a Cambodian customer might realistically use: Singapore, Bangkok and Kuala Lumpur.
 
-There were 41 pairs in total, all of it scored against one point-in-time snapshot of the Control Catalog, dated 2026-12-29.
-
-All the raw outputs are [in the repo](https://github.com/badenh/regsvcvalconfpack/tree/main/examples).
+There were 41 pairs in total, all of them scored against one point-in-time snapshot of the Control Catalog, dated 2026-12-29 (more on this later).
 
 ## The results in one table
 
 Below is a summary scoreboard, grouped by what matters most. "Clean" is the share of rules that came out either `DEPLOYABLE` (catalog match in region) or `LIKELY_DEPLOYABLE` (service is in region per the fallback).
 
-| Jurisdiction | Region | Pack(s) tested | % clean |
+| Jurisdiction | Region | Conformance Pack(s) Tested | % clean |
 |---|---|---|---:|
 | Singapore | `ap-southeast-1` (Singapore) | MAS-TRMG, MAS-Notice-655, ABS-CCIGv2 | 97-98% |
 | India | `ap-south-1` (Mumbai) | RBI Master Direction, RBI Basic | 98% |
@@ -70,13 +68,13 @@ Below is a summary scoreboard, grouped by what matters most. "Clean" is the shar
 | Spain | `eu-south-2` (Zaragoza) | CCN-ENS Low/Medium/High | 62-64% |
 | New Zealand | `ap-southeast-6` (Auckland) | NZISM Foundation, Extension | 33-47% |
 | Malaysia | `ap-southeast-5` (Kuala Lumpur) | BNM-RMiT | 55% |
-| Cambodia (no in-country region) | `ap-southeast-1` / `ap-southeast-7` / `ap-southeast-5` | NBC-TRMG | 97% / 72% / 56% |
+| Cambodia (no in-country region) | `ap-southeast-1` (Singapore) / `ap-southeast-7` (Bankgkok) / `ap-southeast-5` (Kuala Lumpur) | NBC-TRMG | 97% / 72% / 56% |
 
 ![% of pack rules deployable in the paired AWS region (non-US packs)](./graphics/scoreboard-nonus.svg)
 
 ![% of pack rules deployable in the paired AWS region (US packs)](./graphics/scoreboard-us.svg)
 
-The full breakdowns per rule are in the repo at [`examples/`](https://github.com/badenh/regsvcvalconfpack/tree/main/examples).
+The raw outputs are [in the repo](https://github.com/badenh/regsvcvalconfpack/tree/main/examples), including the breakdowns per rule.
 
 ## Three things that stood out
 
@@ -84,13 +82,13 @@ What we want to pull out of this results table are three main observations.
 
 The first is the cleanest signal: **if your jurisdiction has an AWS default region (the regions that are enabled automatically on a new account, typically older and more fully featured), the AWS-published pack for your jurisdiction basically just works**. Singapore, Mumbai, Sydney, London, Frankfurt, Montreal, both US regions - all land in the 96-100% band. Whatever residual noise is left is in the 2-4% of rules that live outside the Control Catalog's coverage and that the `regsvcvalconfpack` fallback can't confidently place. That's not a problem; that's a data-source limitation we know about.
 
-The second is the opposite signal, and the one the tool is actually useful for: **if the region is an AWS opt-in region (the typically newer ones that an account has to explicitly enable), the pack loses a big chunk of coverage regardless of which pack you throw at it**. Melbourne (`ap-southeast-4`, opt-in) drops the APRA pack by 22 points against Sydney. Hyderabad (`ap-south-2`, opt-in) drops both RBI packs by 31 points against Mumbai. Calgary (`ca-west-1`, opt-in) drops the CCCS pack by 40 points against Montreal. Auckland (`ap-southeast-6`, opt-in) bottoms out around 47% on NZISM Foundation, and the NZISM Extension - which is only a dozen rules to begin with - loses two-thirds of them. Spain doesn't have a default region at all (only `eu-south-2`, opt-in), and all three CCN-ENS levels sit in the low 60's. Malaysia is an interesting case. The native BNM-RMiT pack in `ap-southeast-5` (opt-in) comes in at 55% clean - the pack is well-targeted to the jurisdiction but the region hasn't commissioned enough services yet to fully execute it.
+The second is the opposite signal, and the one the `regsvcvalconfpack` tool is actually useful for: **if the region is an AWS opt-in region (the typically newer ones that an account has to explicitly enable), you lose a big chunk of coverage regardless of which pack you throw at it**. Melbourne (`ap-southeast-4`, opt-in) drops the APRA pack by 22 points against Sydney. Hyderabad (`ap-south-2`, opt-in) drops both RBI packs by 31 points against Mumbai. Calgary (`ca-west-1`, opt-in) drops the CCCS pack by 40 points against Montreal. Auckland (`ap-southeast-6`, opt-in) bottoms out around 47% on NZISM Foundation, and the NZISM Extension - which is only a dozen rules to begin with - loses two-thirds of them. Spain doesn't have a default region at all (only `eu-south-2`, opt-in), and all three CCN-ENS levels sit in the low 60's. Malaysia is an interesting case. The native BNM-RMiT pack in `ap-southeast-5` (opt-in) comes in at 55% clean - the pack is well-targeted to the jurisdiction but the region hasn't commissioned enough services yet to fully execute it.
 
-The third observation, which we didn't expect going in, took a bit of effort to engineer. We wanted to isolate whether the drop is a property of being an opt-in region specifically, or a property of being a newer region generally. The US has the convenient feature of having four default regions - `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` - all old, all large, all close to full-service. So we ran the four US national packs against all four US regions, giving sixteen pack-region pairings. Every one of them came back **bit-identical**. Not close, not within a rounding error - literally the same `DEPLOYABLE`/`BLOCKED`/`UNKNOWN` counts for FFIEC in `us-east-1` as in `us-west-2`, and so on for every other US pack. Four older default regions in the same jurisdiction see exactly the same rule set. So whatever the Melbourne/Hyderabad/Calgary/Auckland/Spain/Malaysia drop is, it's really about *newness* - and the opt-in/default distinction is a reasonable proxy for newness because every opt-in region is a newer region, but it's the newness (and service availability) that drives the Config-rule coverage gap, not the opt-in flag itself. The gap closes with time, as AWS adds services into the region.
+The third observation, which we didn't expect going in, took a bit of effort to engineer. We wanted to isolate whether the drop is a property of being an opt-in region specifically, or a property of being a newer region generally. The US has the convenient feature of having four default regions - `us-east-1`, `us-east-2`, `us-west-1`, `us-west-2` - all old, all large, all close to full-service. So we ran the four US national packs against all four US regions, giving sixteen pack-region pairings. Every one of them came back **bit-identical** - literally the same `DEPLOYABLE`/`BLOCKED`/`UNKNOWN` counts for FFIEC in `us-east-1` as in `us-west-2`, and so on for every other US pack. Four older default regions in the same jurisdiction see exactly the same rule set. So whatever the Melbourne/Hyderabad/Calgary/Auckland/Spain/Malaysia drop is, it's really about *newness* - and the opt-in/default distinction is a reasonable proxy for newness because every opt-in region is a newer region, but it's the newness (and service availability) that drives the Config-rule coverage gap, not the opt-in flag itself. The gap may close with time, as AWS adds services into regions.
 
-## What if there's no region in your country
+## What if there's no AWS region in your country ?
 
-NBC-TRMG, the National Bank of Cambodia's Technology Risk Management Guidelines pack, is the only AWS-published national conformance pack whose jurisdiction has no AWS region at all. That makes it a useful edge case for the "regulated, but no in-country region" scenario, which more jurisdictions than you'd think are actually in - most of ASEAN, most of Africa, Central and South America minus Brazil, most of Central Europe, and so on. The question in that case isn't "which region do you use" but "which of the nearest regions hurts least."
+NBC-TRMG, the [National Bank of Cambodia's Technology Risk Management Guidelines pack](https://docs.aws.amazon.com/config/latest/developerguide/operational-best-practices-for-nbc-trmg.html), is the only AWS-published national conformance pack whose jurisdiction has no AWS region at all. That makes it a useful edge case for the "regulated, but no in-country region" scenario, which more jurisdictions than you'd think actually fall into - most of ASEAN, most of Africa, Central and South America minus Brazil, most of Central Europe, and so on. The question in that case isn't "which region do you use" but "which of the nearest regions gives most or hurts least."
 
 We ran NBC-TRMG against three plausible candidates a Cambodian customer might realistically consider: Singapore (`ap-southeast-1`, default, the ASEAN financial hub), Bangkok (`ap-southeast-7`, opt-in, geographically closest), and Kuala Lumpur (`ap-southeast-5`, opt-in, also nearby).
 
@@ -104,9 +102,9 @@ Singapore is in the usual 96-100% default-region band - the Config rules in the 
 
 What's more interesting is what happens if the customer picks an opt-in region on sovereignty, latency or data-location grounds instead. Bangkok and Kuala Lumpur are both opt-in, both have broadly similar control counts, and both are geographically closer to Cambodia than Singapore. But Bangkok scores 16 points higher than KL for the same pack - 72% vs 56%. So "pick the opt-in region closest to the regulator" does not give a consistent answer; the specific service rollout in each opt-in region matters, and the tool is the way to see which services are present where.
 
-For a jurisdiction with no in-country region, the operational trade-off is sharp. The nearest *default* region (97%) gets you compliance-visibility parity with jurisdictions that do have their own default region. The nearest *opt-in* region may be closer to home but will quietly drop 30-45 points of coverage. Which is the right answer isn't a technical question - it's a sovereignty and risk-tolerance question - but the technical picture is the one input the customer usually doesn't have.
+For a jurisdiction with no in-country region, the operational trade-off is sharp. The nearest *default* region (97%) gets you compliance-visibility parity with jurisdictions that do have their own default region. The nearest *opt-in* region may be closer to home but will likely quietly drop 30-45 points of coverage. Which is the right answer isn't a technical question - it's a sovereignty and risk-tolerance question - but the technical picture is the one input the customer usually doesn't have unless they have specialized AWS skills or a trusted partner with the same.
 
-As a cross-check for the "default region + national pack = ~97%" pattern, we also ran the Korea K-ISMS pack against its home region `ap-northeast-2` (Seoul): 97% clean. Consistent with every other default-region pairing in this study.
+As a cross-check for the "default region + national pack = ~97%" pattern, we also ran the [Korea K-ISMS pack](https://docs.aws.amazon.com/config/latest/developerguide/operational-best-practices-for-k-isms.html) against its home region `ap-northeast-2` (Seoul): 97% clean. Consistent with every other default-region pairing in this study.
 
 ## Where the rule blocks come from
 
@@ -125,11 +123,11 @@ So if you're designing a region-appropriate Conformance Pack from scratch, these
 
 ## Caveats
 
-Some obvious ones.
+A few things should be noted.
 
 The Control Catalog snapshot used here is point-in-time. AWS adds regions occasionally and controls more often; the numbers quoted here are a 30 December 2026 view, and while we'll update it regularly in `regsvcvalconfpack`, our medium term observation is that the catalog content changes infrequently. If you're using the tool to make a design decision, rerun it against the latest snapshot before you commit - a verdict that was `BLOCKED` in a given region last quarter may be `DEPLOYABLE` this one, and the direction of travel is almost always toward broader coverage rather than narrower.
 
-The Control Catalog covers about 1,300 of the ~1,700 Config managed rules. The rest fall through to the service-inference fallback, which gives "likely-deployable" or "likely-blocked" verdicts based on whether *any* control for the inferred service is in the region. That's a reasonable proxy but it's not the same as a direct catalog match. The JSON outputs tag every verdict with its source, so you can filter if you need to.
+The Control Catalog covers about 1,300 of the roughly 1,700 Config managed rules. The rest fall through to the service-inference fallback, which gives "likely-deployable" or "likely-blocked" verdicts based on whether *any* control for the inferred service is in the region. That's a reasonable proxy but it's not the same as a direct catalog match. The JSON outputs from `regsvcvalconfpack` tag every verdict with its source, so you can filter if you need to.
 
 Custom rules (where `Owner != AWS`, i.e. customer-authored Lambdas or policies) can't be scored at all - we don't know what they do or what they depend on. The tool returns `CUSTOM` and tells you to verify manually.
 
@@ -137,14 +135,13 @@ The IAM "blocked" issue is worth flagging again for anyone running this on their
 
 ## Where this goes next
 
-A few possible directions.
+There are a few possible directions.
 
-One is just to analyze more jurisdictions and more regions. We covered the English-speaking and European regulatory packs because that's what AWS publishes, but there's a very large second tier of customer-made, partner-made and framework-owner-made conformance packs out there that would be interesting to score. There's no shortage of regulators and regulations in the world.
+One is just to *analyze more jurisdictions and more regions* - there's no shortage of regulators and regulations in the world. We covered the English-speaking and European regulatory packs because that's what AWS publishes, but there's a very large second tier of customer-made, partner-made and framework-owner-made conformance packs out there that would be interesting to score and compare patterns against the managed set.
 
-Another is tying this back into conformance pack *development or generation*. Not every regulator has an AWS-published Conformance Pack; a lot of jurisdictions don't. If you're building a pack from a framework's OSCAL catalog (or anything equivalent), it'd be useful to have region-awareness in the selection step itself rather than leaving the filtering to a validator after the fact. The validator approach gets you a deployable artifact either way, but you waste a lot of rule choices up front.
+Another is tying this back into conformance pack *development or generation*. Not every regulator has an AWS-published Conformance Pack; a lot of jurisdictions don't. If you're building a pack from a framework's OSCAL catalog/profile stack (or anything equivalent), it'd be useful to have region-awareness in the selection step itself rather than leaving the filtering to a validator after the fact. The post-build validator approach supported by `regsvconfpack` gets you a deployable artifact either way, but you waste a lot of rule quota up front if you're building packs with things that simply don't work and can be reliably detected in advance.
 
-The third is the more interesting policy question that sits behind all of this: how do customers choose between (a) deploying an aspirational framework pack and accepting silent dead weight, (b) filtering to only what works today and accepting a shrinking coverage report, or (c) picking a different region. For most jurisdictions the answer is "none of (a) (b) or (c), AWS will fill it in over the next year or two." But for customers who need sovereignty and compliance today, the tradeoff is real. Having a tool that shows you the delta clearly is a prerequisite to having that conversation at all.
-
+The third is the more interesting policy question that sits behind all of this: *how do customers choose* between (a) deploying an aspirational framework pack and accepting silent dead weight, (b) filtering to only what works today and accepting a shrinking coverage report, or (c) picking a different region. For most jurisdictions the answer is "none of (a) (b) or (c), we think AWS will fill it in over the next year or two." But for customers who need sovereignty and compliance today, the tradeoff is real. Having a tool that shows you the delta clearly is a prerequisite to having that conversation at all.
 
 
 [Look me up](https://www.linkedin.com/in/badenhughes) if you want to chat about these kinds of things  or [get in touch](https://connect.badenhughes.com)
