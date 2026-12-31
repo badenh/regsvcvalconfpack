@@ -3,7 +3,7 @@
 Forty-four pack/region runs. All scored against ctrlcat snapshot
 **2026-12-29** and awsconfpackrulelens-builder `rules.json`.
 
-- Discussion: [`../analysis-writeup.md`](../analysis-writeup.md)
+- Discussion: [`../aws-config-conformance-pack-region-service-analysis.md`](../aws-config-conformance-pack-region-service-analysis.md)
 - Sources: [`REFERENCES.md`](./REFERENCES.md)
 
 Verdict legend:

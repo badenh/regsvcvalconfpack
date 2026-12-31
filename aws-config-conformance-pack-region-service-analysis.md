@@ -17,6 +17,7 @@ Credits: Data all comes from AWS public sources or services, plus some sibling s
 - [Where the blocks come from](#where-the-rule-blocks-come-from)
 - [Caveats](#caveats)
 - [Where this goes next](#where-this-goes-next)
+- [Conclusion](#conclusion)
 
 ## Why this came up
 

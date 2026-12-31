@@ -1,6 +1,6 @@
 # regsvcvalconfpack
 
-A region-service-aware validator for AWS Config Conformance Packs.
+A region-service-aware validator for [AWS Config Conformance Packs](https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html).
 
 Given a Conformance Pack and a target AWS region, determine which of its rules
 can actually be deployed in that region, then produce:
@@ -11,7 +11,7 @@ can actually be deployed in that region, then produce:
 
 For the "why this matters" write-up — with the full cross-jurisdiction
 scoreboard, the default- vs. opt-in region cliff, and the US four-region
-parity finding — see [`analysis-writeup.md`](./analysis-writeup.md).
+parity finding — see [`aws-config-conformance-pack-region-service-analysis.md`](./aws-config-conformance-pack-region-service-analysis.md).
 
 ---
 
@@ -32,7 +32,7 @@ regsvcvalconfpack \
   --input samples/Operational-Best-Practices-for-MAS-TRMG.yaml \
   --target ap-southeast-1 \
   --analysis out/analysis.md \
-  --output   out/modified.yaml
+  --output out/modified.yaml
 ```
 
 `--input` may be a local path or an `https://` URL.
@@ -74,7 +74,7 @@ treat hard-catalog hits differently from heuristics.
 
 | Verdict | Meaning | Source |
 |---|---|---|
-| `DEPLOYABLE` | Underlying control is listed as available in the target region in the ctrlcat snapshot. | `catalog` |
+| `DEPLOYABLE` | Underlying control is listed as available in the target region in the Control Catalog snapshot. | `catalog` |
 | `BLOCKED` | Underlying control exists but is **not** in the target region. | `catalog` |
 | `LIKELY_DEPLOYABLE` | Rule isn't in the Control Catalog, but ≥1 catalog control for the rule's inferred AWS service exists in the target region → service is reachable. Verify the specific managed rule with AWS. | `service-inference` |
 | `LIKELY_BLOCKED` | Rule isn't in the Control Catalog and zero catalog controls for its inferred AWS service exist in the target region → service is likely unavailable. | `service-inference` |
@@ -103,7 +103,7 @@ Resolution order per rule:
   want the diff to be visually obvious.
 
 Every output carries a provenance header (tool version, run timestamp, input
-SHA-256, ctrlcat snapshot date, sealed-at, full CLI args). Diff-friendly.
+SHA-256, ctrlcat snapshot date, sealed-at, full CLI args). Deliberately diff-friendly.
 
 ---
 
@@ -115,7 +115,7 @@ bundles that package these sources:
 | Data | Source | Role |
 |---|---|---|
 | Region ↔ control availability | [awsctrlcatlens.com](https://awsctrlcatlens.com) (built by `badenh/awsctrlcat`) | `region_index.json`, `controls.json`, `service_index.json`, `region_metadata.json`, `manifest.json` |
-| Config managed-rule catalogue (service-inference fallback) | [confpackrulebase.com](https://confpackrulebase.com) (built by `badenh/awsconfpackrulelens-builder`) | `rules.json` — rule `SourceIdentifier` → CFN scope → service namespace |
+| Config managed-rule catalogue (service-inference fallback) | [confpackrulebase.com](https://confpackrulebase.com) (built by `badenh/awsconfpackrulelens`) | `rules.json` — rule `SourceIdentifier` → CFN scope → service namespace |
 
 The upstream builder repositories are private. To decouple the public tool
 from private pipelines, a maintainer periodically bundles the required JSONs
@@ -127,37 +127,24 @@ Each bundle includes a `provenance.json` with source commit SHAs and build
 time, so a given analysis can be re-run identically against a specific
 snapshot.
 
-### Publishing a new bundle (maintainer-only)
-
-```bash
-scripts/publish-data-bundle.sh \
-  --ctrlcat /path/to/awsctrlcat \
-  --builder /path/to/awsconfpackrulelens-builder \
-  --also-latest
-```
-
-Requires `gh` authenticated with write access to the release repo.
-
 ---
 
 ## Examples
 
-Forty-four checked-in pack/region runs live under [`examples/`](./examples/):
+Forty-four checked-in pack/region runs using AWS published Conformance Packs live under [`examples/`](./examples/):
 
 - [`examples/SUMMARY.md`](./examples/SUMMARY.md) — scoreboard grouped by jurisdiction
 - [`examples/REFERENCES.md`](./examples/REFERENCES.md) — upstream pack sources
 - [`examples/aws/<pack>__<region>/`](./examples/aws/) — 44 AWS-published pack/region runs (analysis + modified pack)
 
-For the narrative discussion see [`analysis-writeup.md`](./analysis-writeup.md).
-
-**Headline**: in a jurisdiction's AWS default region(s), AWS-published national
+**Headline results**: in a jurisdiction's AWS default region(s), AWS-published national
 packs score **96–100%** clean. In opt-in / newer regions (`ap-southeast-4/5/6/7`,
 `ap-south-2`, `ca-west-1`, `eu-south-2`), coverage drops to **32–76%**
 regardless of pack. The four US default regions (`us-east-1/2`, `us-west-1/2`)
 score **identically** — bit-for-bit — confirming the gap is a *newness*
 property of the region, not a *secondariness* property.
 
-See [`analysis-writeup.md`](./analysis-writeup.md) for the full discussion.
+See [`aws-config-conformance-pack-region-service-analysis.md`](./aws-config-conformance-pack-region-service-analysis.md) for the full discussion.
 
 ## Samples
 
@@ -197,7 +184,7 @@ regsvcvalconfpack \
   --input samples/Operational-Best-Practices-for-MAS-TRMG.yaml \
   --target ap-southeast-1 \
   --analysis out/analysis.md \
-  --output   out/modified.yaml \
+  --output out/modified.yaml \
   --bundle /path/to/data-bundle-2026-12-29.tar.gz
 ```
 
@@ -208,9 +195,9 @@ regsvcvalconfpack \
   --input samples/Operational-Best-Practices-for-MAS-TRMG.yaml \
   --target ap-southeast-1 \
   --analysis out/analysis.md \
-  --output   out/modified.yaml \
+  --output out/modified.yaml \
   --ctrlcat-snapshot /path/to/awsctrlcat/data \
-  --builder-rules    /path/to/awsconfpackrulelens-builder
+  --builder-rules /path/to/awsconfpackrulelens-builder
 ```
 
 The `--ctrlcat-snapshot` value may be either the `data/` directory (with
@@ -252,10 +239,24 @@ upstream.
   [Claude](https://claude.com); design choices, data interpretation and
   writing are the author's.
 
+## Feedback & Support
+
+`regsvcvalconfpack` is developed by Baden Hughes, an independent security tooling & compliance engineer.
+
+For functional bugs/features, raise an issue in this repo.
+
+For issues with AWS Config Conformance Packs, either raise an issue [in their repo](https://github.com/awslabs/aws-config-rules/), or push it forward via your AWS customer/partner solution architect.
+
+[Look me up](https://www.linkedin.com/in/badenhughes) if you want to chat about these kinds of things  or [get in touch](https://connect.badenhughes.com).
+
 ## License
 
 MIT — see [`LICENSE`](./LICENSE).
 
-The MIT license applies to the regsvcvalconfpack source code, documentation,
-and the generated analyses under `examples/`. Upstream Conformance Pack
+The MIT license applies to the `regsvcvalconfpack` source code, documentation,
+and the generated analyses under `examples/`. 
+
+Upstream Conformance Pack
 content retained in `samples/` remains under its original Apache-2.0 license.
+
+Copyright © 2026 Baden Hughes
